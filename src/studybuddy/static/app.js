@@ -13,5 +13,36 @@ $('demo').onclick=()=>busy($('demo'),async()=>{setStatus('Indexing sample notes�
 $('document-form').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{setStatus('Indexing notes…');const r=await post('/documents',{title:$('title').value,text:$('text').value});e.target.reset();await library();setStatus('Indexed '+r.chunks_added+' chunks.');});};
 $('upload-form').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{const file=$('file').files[0];if(!file)throw new Error('Choose a file first.');if(file.size>10*1024*1024)throw new Error('File exceeds 10 MiB.');const form=new FormData();form.append('file',file);setStatus('Indexing file…');const r=await request('/upload',{method:'POST',body:form});e.target.reset();await library();setStatus('Indexed '+r.chunks_added+' chunks.');});};
 $('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)$('file').files=e.dataTransfer.files;};
-$('ask-form').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{setStatus('Searching notes…');const r=await post('/ask',{question:$('question').value,top_k:Number($('top-k').value)});$('empty').hidden=true;$('result').hidden=false;$('answer').textContent=r.answer;$('sources').replaceChildren();r.citations.forEach((s,i)=>{const d=document.createElement('details');d.className='source';const summary=document.createElement('summary');summary.textContent='[S'+(i+1)+'] '+s.title+' · similarity '+s.score.toFixed(3);const p=document.createElement('p');p.textContent=s.excerpt;d.append(summary,p);$('sources').append(d);});setStatus('Answer ready · '+r.generator);});};
+let workspace=localStorage.getItem('studybuddy-workspace');
+if(!workspace){workspace=crypto.randomUUID();localStorage.setItem('studybuddy-workspace',workspace);}
+function renderOptions(options){
+  $('options').replaceChildren();
+  options.forEach((option,index)=>{
+    const card=document.createElement('article');card.className='option-card';
+    const label=document.createElement('small');label.className='option-label';label.textContent='OPTION '+(index+1)+' · '+option.kind.toUpperCase();
+    const title=document.createElement('h3');title.textContent=option.title;
+    const answer=document.createElement('p');answer.textContent=option.answer;
+    const source=document.createElement(option.url?'a':'span');source.className='source-link';
+    source.textContent=option.url?'Read on Wikipedia ↗':'Source: local notes';
+    if(option.url){source.href=option.url;source.target='_blank';source.rel='noopener noreferrer';}
+    const controls=document.createElement('div');controls.className='ratings';
+    const prompt=document.createElement('span');prompt.textContent='Rate this answer';controls.append(prompt);
+    for(let rating=1;rating<=5;rating++){
+      const button=document.createElement('button');button.type='button';button.textContent=rating;button.setAttribute('aria-label','Rate option '+(index+1)+' '+rating+' out of 5');
+      button.onclick=()=>busy(button,async()=>{
+        await post('/feedback',{workspace,answer_id:option.answer_id,rating});
+        controls.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===button));
+        setStatus('Feedback saved. Future rankings will use your rating.');
+      });controls.append(button);
+    }
+    card.append(label,title,answer,source,controls);$('options').append(card);
+  });
+}
+$('ask-form').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{
+  setStatus('Retrieving and ranking sources…');
+  const r=await post('/research',{question:$('question').value,workspace,include_web:$('include-web').checked});
+  $('empty').hidden=true;$('result').hidden=false;renderOptions(r.options);
+  $('research-warning').textContent=r.warning||(r.options.length<2?'Fewer than two relevant sources were found. Try adding notes or enabling Wikipedia search.':'');
+  setStatus(r.options.length+' answer options ready.');
+});};
 library().catch(e=>setStatus(e.message,true));

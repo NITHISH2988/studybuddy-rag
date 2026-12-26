@@ -13,9 +13,11 @@
 <button type="button" data-question="How does backpropagation update neural networks?">Neural networks</button>
 <button type="button" data-question="What is a foreign key in a relational database?">Database basics</button>
 </div></div>
-<div id="result" hidden><div class="eyebrow">ANSWER</div><div id="answer"></div><div id="sources"></div></div>
+<div id="result" hidden><div class="eyebrow">RANKED ANSWER OPTIONS</div><div id="options"></div><p id="research-warning" class="muted"></p></div>
 <form id="ask-form"><label for="question">Your question</label><textarea id="question" required minlength="3" maxlength="2000" placeholder="How do solar panels produce usable electricity?"></textarea>
-<div class="actions"><label>Sources <select id="top-k"><option>2</option><option selected>4</option><option>6</option><option>10</option></select></label><button class="primary">Ask question →</button></div></form></section>
+<label class="web-toggle"><input type="checkbox" id="include-web" checked> Search Wikipedia too</label>
+<p class="hint">When enabled, your question is sent to Wikipedia. Rate each option to influence future rankings in this browser.</p>
+<div class="actions"><span class="hint">Top 2 ranked options</span><button class="primary">Ask question →</button></div></form></section>
 <section class="card"><div class="heading"><span class="icon mint">＋</span><div><h2>Add documents</h2><p>Expand your study library.</p></div></div>
 <form id="upload-form"><label class="drop" id="drop"><span class="upload-icon">↑</span><strong>Choose a file</strong><small>or drop it here</small><small>TXT, MD, PDF, DOCX · up to 10 MiB</small><input id="file" type="file" accept=".txt,.md,.pdf,.docx"></label><button class="secondary">Index file</button></form>
 <div class="divider">or paste notes</div><form id="document-form"><label for="title">Document title</label><input id="title" required maxlength="160" placeholder="e.g. Linear algebra"><label for="text">Notes</label><textarea id="text" required minlength="20" maxlength="500000" placeholder="Paste at least 20 characters of notes…"></textarea><button class="secondary">Add notes</button></form></section></div>

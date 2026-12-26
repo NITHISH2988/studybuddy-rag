@@ -22,6 +22,16 @@ The default mode returns retrieved passages directly. For generated answers, I c
 - Retrieval evaluation using Recall@k and MRR@k
 - FastAPI documentation, Docker configuration and GitHub Actions
 
+## Research options and feedback
+
+The workspace can search English Wikipedia alongside local notes. Enable **Search Wikipedia too** to send the question to Wikipedia's public API. Uploaded notes are not sent to Wikipedia. Disable the option for local-only retrieval.
+
+StudyBuddy fetches up to five article introductions, embeds them alongside the question, and ranks candidates using semantic similarity and keyword overlap. It displays up to two distinct source options with extractive answers and links to the articles. The ranking score is a heuristic, not a probability or a guarantee of correctness. If Wikipedia is unavailable, local results remain available.
+
+Rate each option from 1 to 5. Ratings are saved in a separate SQLite database and associated with a random identifier stored in browser local storage. Future rankings use a bounded preference adjustment for the source and source type. This is a simple ranking adjustment, not model fine-tuning. Clearing browser storage creates a new workspace identifier. The document library is shared by the running server, so this remains a trusted local application.
+
+The new routes are `POST /research` with `question`, `workspace` (UUID), and `include_web`, and `POST /feedback` with `workspace`, `answer_id`, and `rating`. The existing `/ask` route remains available for the original RAG workflow.
+
 ## Run locally
 
 Python 3.10 or newer is required.

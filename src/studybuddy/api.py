@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from threading import Lock
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -47,6 +48,17 @@ class AskRequest(BaseModel):
         if not value:
             raise ValueError("question cannot be blank")
         return value
+
+
+class ResearchRequest(AskRequest):
+    workspace: UUID
+    include_web: bool = False
+
+
+class FeedbackRequest(BaseModel):
+    workspace: UUID
+    answer_id: UUID
+    rating: int = Field(ge=1, le=5)
 
 
 class EvaluationQuery(BaseModel):
@@ -179,6 +191,31 @@ def ask(request: AskRequest) -> dict:
         raise HTTPException(
             status_code=503, detail="Retrieval or generation is unavailable"
         ) from error
+
+
+@app.post("/research")
+def research(request: ResearchRequest) -> dict:
+    try:
+        return get_service().research(
+            request.question, str(request.workspace), request.include_web
+        )
+    except Exception as error:
+        logger.exception("Research failed")
+        raise HTTPException(503, "Research is temporarily unavailable") from error
+
+
+@app.post("/feedback")
+def feedback(request: FeedbackRequest) -> dict:
+    try:
+        saved = get_service().feedback.rate(
+            str(request.workspace), str(request.answer_id), request.rating
+        )
+    except Exception as error:
+        logger.exception("Feedback could not be saved")
+        raise HTTPException(503, "Feedback could not be saved") from error
+    if not saved:
+        raise HTTPException(404, "Answer not found in this workspace")
+    return {"saved": True}
 
 
 @app.post("/evaluate")
