@@ -3,8 +3,8 @@ title: StudyBuddy RAG
 emoji: 📚
 colorFrom: blue
 colorTo: indigo
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: app.py
 ---
 
 # StudyBuddy RAG
@@ -12,11 +12,11 @@ app_port: 7860
 ## Deployment (Vercel + Hugging Face Spaces)
 
 The frontend can be built as static HTML, CSS and JavaScript on Vercel. The
-Docker Space runs the FastAPI backend on port 7860.
+Gradio SDK Space starts the FastAPI backend through `app.py` on port 7860.
 
-1. Create a Docker Space and set `GEMINI_API_KEY` as a Space secret if you
+1. Create a Gradio SDK Space and set `GEMINI_API_KEY` as a Space secret if you
    want Gemini synthesis. Without a key the backend can use its extractive fallback.
-2. Push the repository to your Docker Space using its Git remote.
+2. Push the repository to your Space using its Git remote.
    The repository does not currently include an automatic Space sync workflow.
 3. Import the repository into Vercel and set `STUDYBUDDY_API_URL` to the
    Space's HTTPS application URL. The build injects it into the static page.
@@ -25,7 +25,6 @@ Docker Space runs the FastAPI backend on port 7860.
 Separate-origin hosting also requires the backend to permit requests from the
 frontend origin. Cross-origin access is not configured by this change, so
 the split deployment needs that configuration before browser requests will work.
-The workflow requires the GitHub secrets to be set before a matching push.
 
 A local study workspace for asking questions across notes and inspecting the passages behind each answer.
 
