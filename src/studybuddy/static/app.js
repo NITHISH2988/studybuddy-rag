@@ -2,7 +2,8 @@ const API_BASE_URL=(window.STUDYBUDDY_API_URL || '').replace(/\/+$/,'');
 const $=id=>document.getElementById(id);
 $('api-docs').href=API_BASE_URL+'/docs';
 function setStatus(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-async function request(url,options={}){const response=await fetch(API_BASE_URL+url,options);const body=await response.json();if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Request failed. Check the input.');return body;}
+async function request(url,options={}){if(window.StudyBuddyLocal)return window.StudyBuddyLocal(url,options);const response=await fetch(API_BASE_URL+url,options);const body=await response.json();if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Request failed. Check the input.');return body;}
+if(window.StudyBuddyLocal){$('api-docs').href='https://github.com/NITHISH2988/studybuddy-rag';$('api-docs').textContent='Project on GitHub ↗';document.querySelector('.side-foot small').textContent='Browser storage · Text similarity';}
 const post=(url,body)=>request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 document.querySelectorAll('[data-question]').forEach(button=>{
   button.onclick=()=>{$('question').value=button.dataset.question;$('question').focus();};

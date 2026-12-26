@@ -1,0 +1,20 @@
+{
+  "name": "studybuddy-rag",
+  "version": "0.2.0",
+  "description": "StudyBuddy RAG browser workspace",
+  "scripts": {
+    "build": "node scripts/build-vercel.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NITHISH2988/studybuddy-rag.git"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "mammoth": "^1.9.0",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "private": true
+}

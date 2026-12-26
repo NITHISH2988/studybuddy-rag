@@ -9,22 +9,21 @@ app_file: app.py
 
 # StudyBuddy RAG
 
-## Deployment (Vercel + Hugging Face Spaces)
+## Vercel deployment
 
-The frontend can be built as static HTML, CSS and JavaScript on Vercel. The
-Gradio SDK Space starts the FastAPI backend through `app.py` on port 7860.
+The Vercel build produces a self-contained browser workspace. Run
+`npm ci` and `npm run build` to generate `dist/`. Import this repository
+into Vercel with the Other framework preset and the included configuration.
 
-1. Create a Gradio SDK Space and set `GEMINI_API_KEY` as a Space secret if you
-   want Gemini synthesis. Without a key the backend can use its extractive fallback.
-2. Push the repository to your Space using its Git remote.
-   The repository does not currently include an automatic Space sync workflow.
-3. Import the repository into Vercel and set `STUDYBUDDY_API_URL` to the
-   Space's HTTPS application URL. The build injects it into the static page.
-   Leave it empty when serving the frontend directly from FastAPI.
+The hosted workspace stores documents and ratings in the browser's IndexedDB.
+It ranks passages using text similarity and returns excerpts with source labels.
+TXT, Markdown, PDF and DOCX files are processed in the browser. Wikipedia search
+is optional and sends the question to Wikipedia when enabled. Clearing browser
+storage removes the hosted workspace's saved library.
 
-Separate-origin hosting also requires the backend to permit requests from the
-frontend origin. Cross-origin access is not configured by this change, so
-the split deployment needs that configuration before browser requests will work.
+The Python API remains available for local deployments with dense embeddings,
+SQLite and optional model generation. The Vercel workspace uses text similarity
+and extractive answers, and does not require a separate API or model service.
 
 A local study workspace for asking questions across notes and inspecting the passages behind each answer.
 

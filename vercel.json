@@ -1,10 +1,5 @@
 {
-  "buildCommand": "bash scripts/build-vercel.sh",
-  "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://dracomalfoy2077-studybuddy-rag.hf.space/:path*"
-    }
-  ]
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
