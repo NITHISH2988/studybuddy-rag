@@ -16,10 +16,8 @@ Docker Space runs the FastAPI backend on port 7860.
 
 1. Create a Docker Space and set `GEMINI_API_KEY` as a Space secret if you
    want Gemini synthesis. Without a key the backend can use its extractive fallback.
-2. In the GitHub repository's Actions secrets, set `HF_TOKEN` to a token with
-   write access to the Space and `HF_SPACE_REPO` to `owner/space-name`.
-   Push to `main` or `release-candidate/initial` to sync the repository.
-   The workflow preserves the Space's Git history and pushes normally.
+2. Push the repository to your Docker Space using its Git remote.
+   The repository does not currently include an automatic Space sync workflow.
 3. Import the repository into Vercel and set `STUDYBUDDY_API_URL` to the
    Space's HTTPS application URL. The build injects it into the static page.
    Leave it empty when serving the frontend directly from FastAPI.
