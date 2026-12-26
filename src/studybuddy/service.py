@@ -42,6 +42,12 @@ class StudyBuddyService:
     def add_document(self, title: str, text: str) -> dict:
         return self.store.add_document(title, text)
 
+    def list_documents(self) -> list[dict]:
+        return self.store.list_documents()
+
+    def delete_document(self, document_id: str) -> bool:
+        return self.store.delete_document(document_id)
+
     def answer(self, question: str, top_k: int = 4) -> dict:
         sources = self.store.search(
             question,

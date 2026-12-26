@@ -28,7 +28,7 @@ dev = ["pytest>=8", "ruff>=0.17.3"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-studybuddy = ["static/*.html"]
+studybuddy = ["static/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

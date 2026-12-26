@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Protocol
 
 import httpx
@@ -19,10 +20,11 @@ class Embedder(Protocol):
 class SentenceTransformerEmbedder:
     model_id: str = "sentence-transformers/all-MiniLM-L6-v2"
 
-    def __post_init__(self):
+    @cached_property
+    def _model(self):
         from sentence_transformers import SentenceTransformer
 
-        self._model = SentenceTransformer(self.model_id)
+        return SentenceTransformer(self.model_id)
 
     def embed(self, texts: list[str]) -> np.ndarray:
         vectors = self._model.encode(

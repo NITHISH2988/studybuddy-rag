@@ -3,10 +3,12 @@
 import logging
 import os
 from pathlib import Path
+from threading import Lock
 from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from .ingestion import extract_text
@@ -14,6 +16,10 @@ from .service import Settings, StudyBuddyService
 
 logger = logging.getLogger(__name__)
 app = FastAPI(title="StudyBuddy RAG", version="0.2.0")
+app.mount(
+    "/assets", StaticFiles(directory=Path(__file__).parent / "static"), name="assets"
+)
+_service_lock = Lock()
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 
@@ -72,8 +78,9 @@ def _settings() -> Settings:
 
 
 def get_service() -> StudyBuddyService:
-    if not hasattr(app.state, "service") or app.state.service is None:
-        app.state.service = StudyBuddyService(_settings())
+    with _service_lock:
+        if not hasattr(app.state, "service") or app.state.service is None:
+            app.state.service = StudyBuddyService(_settings())
     return app.state.service
 
 
@@ -85,7 +92,54 @@ def frontend():
 @app.get("/health")
 def health() -> dict:
     service = getattr(app.state, "service", None)
-    return {"status": "ok", "chunks": service.chunk_count if service else None}
+    return {
+        "status": "ok",
+        "chunks": service.chunk_count if service else None,
+        "generation_mode": service.generator.model_id
+        if service
+        else _settings().generator_backend,
+    }
+
+
+@app.get("/documents")
+def list_documents() -> dict:
+    try:
+        return {"documents": get_service().list_documents()}
+    except Exception as error:
+        logger.exception("Document listing failed")
+        raise HTTPException(503, "Document library is unavailable") from error
+
+
+@app.delete("/documents/{document_id}")
+def delete_document(document_id: str) -> dict:
+    try:
+        deleted = get_service().delete_document(document_id)
+    except Exception as error:
+        logger.exception("Document deletion failed")
+        raise HTTPException(503, "Document library is unavailable") from error
+    if not deleted:
+        raise HTTPException(404, "Document not found")
+    return {"deleted": True, "document_id": document_id}
+
+
+@app.post("/demo")
+def load_demo() -> dict:
+    from .demo import DEMO_DOCUMENTS
+
+    try:
+        service = get_service()
+        existing = {doc["title"] for doc in service.list_documents()}
+        added = []
+        for title, text in DEMO_DOCUMENTS:
+            if title not in existing:
+                added.append(service.add_document(title, text))
+        return {
+            "documents_added": len(added),
+            "chunks_added": sum(d["chunks_added"] for d in added),
+        }
+    except Exception as error:
+        logger.exception("Demo indexing failed")
+        raise HTTPException(503, "Demo notes could not be indexed") from error
 
 
 @app.post("/documents")

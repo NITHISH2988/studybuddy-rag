@@ -56,6 +56,22 @@ class SQLiteVectorStore:
         with self._connection() as connection:
             return int(connection.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])
 
+    def list_documents(self) -> list[dict]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                "SELECT doc_id, title, COUNT(*) FROM chunks GROUP BY doc_id, title ORDER BY MIN(rowid) DESC"
+            ).fetchall()
+        return [
+            {"document_id": row[0], "title": row[1], "chunks": row[2]} for row in rows
+        ]
+
+    def delete_document(self, document_id: str) -> bool:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                "DELETE FROM chunks WHERE doc_id = ?", (document_id,)
+            )
+            return cursor.rowcount > 0
+
     def add_document(
         self, title: str, text: str, *, size: int = 180, overlap: int = 35
     ) -> dict:
