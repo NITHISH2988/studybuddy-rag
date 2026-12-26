@@ -1,6 +1,8 @@
+const API_BASE_URL=(window.STUDYBUDDY_API_URL || '').replace(/\/+$/,'');
 const $=id=>document.getElementById(id);
+$('api-docs').href=API_BASE_URL+'/docs';
 function setStatus(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-async function request(url,options={}){const response=await fetch(url,options);const body=await response.json();if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Request failed. Check the input.');return body;}
+async function request(url,options={}){const response=await fetch(API_BASE_URL+url,options);const body=await response.json();if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Request failed. Check the input.');return body;}
 const post=(url,body)=>request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 document.querySelectorAll('[data-question]').forEach(button=>{
   button.onclick=()=>{$('question').value=button.dataset.question;$('question').focus();};
@@ -19,7 +21,7 @@ function renderOptions(options){
   $('options').replaceChildren();
   options.forEach((option,index)=>{
     const card=document.createElement('article');card.className='option-card';
-    const label=document.createElement('small');label.className='option-label';label.textContent='OPTION '+(index+1)+' · '+option.kind.toUpperCase();
+    const label=document.createElement('small');label.className='option-label';label.textContent='[S'+(index+1)+'] · '+option.kind.toUpperCase();
     const title=document.createElement('h3');title.textContent=option.title;
     const answer=document.createElement('p');answer.textContent=option.answer;
     const source=document.createElement(option.url?'a':'span');source.className='source-link';
@@ -35,13 +37,17 @@ function renderOptions(options){
         setStatus('Feedback saved. Future rankings will use your rating.');
       });controls.append(button);
     }
-    card.append(label,title,answer,source,controls);$('options').append(card);
+    const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Inspect source excerpt';
+    const excerpt=document.createElement('p');excerpt.textContent=option.excerpt;details.append(summary,excerpt);
+    card.append(label,title,answer,source,details,controls);$('options').append(card);
   });
 }
 $('ask-form').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{
   setStatus('Retrieving and ranking sources…');
   const r=await post('/research',{question:$('question').value,workspace,include_web:$('include-web').checked});
   $('empty').hidden=true;$('result').hidden=false;renderOptions(r.options);
+  $('synthesis').textContent=r.synthesis||'No relevant evidence found.';
+  $('generator-badge').textContent=r.generator==='extractive'?'Extractive fallback':'Synthesized via '+r.generator;
   $('research-warning').textContent=r.warning||(r.options.length<2?'Fewer than two relevant sources were found. Try adding notes or enabling Wikipedia search.':'');
   setStatus(r.options.length+' answer options ready.');
 });};

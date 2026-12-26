@@ -2,6 +2,7 @@
 
 import logging
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import Lock
 from typing import Annotated
@@ -16,7 +17,19 @@ from .ingestion import extract_text
 from .service import Settings, StudyBuddyService
 
 logger = logging.getLogger(__name__)
-app = FastAPI(title="StudyBuddy RAG", version="0.2.0")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Tests can supply an isolated service before starting the application.
+    if getattr(app.state, "service", None) is None:
+        service = get_service()
+        result = service.seed_if_empty()
+        logger.info("Startup sample notes added: %s", result["documents_added"])
+    yield
+
+
+app = FastAPI(title="StudyBuddy RAG", version="0.2.0", lifespan=lifespan)
 app.mount(
     "/assets", StaticFiles(directory=Path(__file__).parent / "static"), name="assets"
 )
@@ -67,8 +80,10 @@ class EvaluationQuery(BaseModel):
 
 
 class EvaluationRequest(BaseModel):
-    queries: list[EvaluationQuery] = Field(min_length=1, max_length=500)
+    queries: list[EvaluationQuery] = Field(default_factory=list, max_length=500)
     k: int = Field(default=5, ge=1, le=20)
+    answer: str | None = Field(default=None, max_length=20000)
+    sources: list[str] = Field(default_factory=list, max_length=20)
 
 
 def _settings() -> Settings:
@@ -79,7 +94,7 @@ def _settings() -> Settings:
         embedding_model=os.getenv(
             "STUDYBUDDY_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
         ),
-        generator_backend=os.getenv("STUDYBUDDY_GENERATOR", "extractive"),
+        generator_backend=os.getenv("STUDYBUDDY_GENERATOR", "auto"),
         generator_model=os.getenv("STUDYBUDDY_OLLAMA_CHAT_MODEL", "gemma3"),
         ollama_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
         vector_db_path=os.getenv(
@@ -220,9 +235,16 @@ def feedback(request: FeedbackRequest) -> dict:
 
 @app.post("/evaluate")
 def evaluate(request: EvaluationRequest) -> dict:
+    from .evaluation import citation_faithfulness
+
     examples = [query.model_dump() for query in request.queries]
     try:
-        return get_service().evaluate(examples, request.k)
+        result = get_service().evaluate(examples, request.k) if examples else {}
+        if request.answer is not None:
+            result["citation_faithfulness"] = citation_faithfulness(
+                request.answer, [{"excerpt": source} for source in request.sources]
+            )
+        return result
     except Exception as error:
         logger.exception("Retrieval evaluation failed")
         raise HTTPException(

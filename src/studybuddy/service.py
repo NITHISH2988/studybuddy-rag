@@ -7,7 +7,7 @@ from pathlib import Path
 import httpx
 
 from .embeddings import create_embedder, normalize
-from .evaluation import evaluate_retrieval
+from .evaluation import citation_faithfulness, evaluate_retrieval
 from .feedback import FeedbackStore
 from .generation import create_generator
 from .store import SQLiteVectorStore
@@ -22,7 +22,7 @@ ABSTENTION = (
 class Settings:
     embedding_backend: str = "sentence-transformers"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    generator_backend: str = "extractive"
+    generator_backend: str = "auto"
     generator_model: str = "gemma3"
     ollama_url: str = "http://localhost:11434"
     vector_db_path: str = "artifacts/studybuddy.sqlite3"
@@ -56,6 +56,26 @@ class StudyBuddyService:
 
     def delete_document(self, document_id: str) -> bool:
         return self.store.delete_document(document_id)
+
+    def seed_demo(self) -> dict:
+        """Add missing sample notes to the current local library."""
+        from .demo import DEMO_DOCUMENTS
+
+        existing = {doc["title"] for doc in self.list_documents()}
+        added = [
+            self.add_document(title, text)
+            for title, text in DEMO_DOCUMENTS
+            if title not in existing
+        ]
+        return {
+            "documents_added": len(added),
+            "chunks_added": sum(doc["chunks_added"] for doc in added),
+        }
+
+    def seed_if_empty(self) -> dict:
+        if self.chunk_count:
+            return {"documents_added": 0, "chunks_added": 0}
+        return self.seed_demo()
 
     def research(
         self, question: str, workspace: str, include_web: bool = False
@@ -155,9 +175,21 @@ class StudyBuddyService:
             )
             if len(options) == 2:
                 break
+        synthesis = None
+        generator = "extractive"
+        generation_warning = None
+        faithfulness = None
+        if options:
+            synthesis, generator, generation_warning = self.synthesize(
+                question, [{"excerpt": option["excerpt"]} for option in options]
+            )
+            faithfulness = citation_faithfulness(synthesis, options)
         return {
             "options": self.feedback.record(workspace, options),
-            "warning": warning,
+            "warning": " ".join(w for w in (warning, generation_warning) if w) or None,
+            "synthesis": synthesis,
+            "generator": generator,
+            "faithfulness": faithfulness,
             "web_provider": "Wikipedia" if include_web else None,
         }
 
@@ -173,7 +205,22 @@ class StudyBuddyService:
                 "citations": [],
                 "generator": self.generator.model_id,
             }
-        answer = self.generator.answer(question, sources)
+        answer, generator, warning = self.synthesize(question, sources)
+        return {
+            "answer": answer,
+            "citations": sources,
+            "generator": generator,
+            "warning": warning,
+        }
+
+    def synthesize(
+        self, question: str, sources: list[dict]
+    ) -> tuple[str, str, str | None]:
+        if hasattr(self.generator, "generate"):
+            answer, generator, warning = self.generator.generate(question, sources)
+        else:
+            answer = self.generator.answer(question, sources)
+            generator, warning = self.generator.model_id, None
         valid_labels = {f"S{index}" for index in range(1, len(sources) + 1)}
         labels = re.findall(r"\[(S\d+)\]", answer)
         answer = re.sub(
@@ -185,11 +232,7 @@ class StudyBuddyService:
             answer = f"{answer}\n\nSources: " + ", ".join(
                 f"[{label}]" for label in sorted(valid_labels, key=lambda x: int(x[1:]))
             )
-        return {
-            "answer": answer,
-            "citations": sources,
-            "generator": self.generator.model_id,
-        }
+        return answer, generator, warning
 
     def evaluate(self, examples: list[dict], k: int) -> dict:
         return evaluate_retrieval(

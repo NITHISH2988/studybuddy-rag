@@ -1,0 +1,354 @@
+{
+  "description": "Original curated technical notes. Relevance labels identify supporting document passages.",
+  "documents": [
+    {
+      "id": "d1",
+      "title": "Neural networks",
+      "text": "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+    },
+    {
+      "id": "d2",
+      "title": "Databases",
+      "text": "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+    },
+    {
+      "id": "d3",
+      "title": "Linear algebra",
+      "text": "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+    },
+    {
+      "id": "d4",
+      "title": "Probability",
+      "text": "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+    },
+    {
+      "id": "d5",
+      "title": "Machine learning",
+      "text": "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+    },
+    {
+      "id": "d6",
+      "title": "Batch normalization",
+      "text": "Batch normalization normalizes activations using batch statistics during training. Its learned scale and shift can restore representational flexibility. Inference usually uses running statistics.",
+      "distractor": true
+    },
+    {
+      "id": "d7",
+      "title": "Optimization momentum",
+      "text": "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+      "distractor": true
+    },
+    {
+      "id": "d8",
+      "title": "Database indexing",
+      "text": "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates.",
+      "distractor": true
+    },
+    {
+      "id": "d9",
+      "title": "Database isolation",
+      "text": "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution.",
+      "distractor": true
+    },
+    {
+      "id": "d10",
+      "title": "Matrix multiplication",
+      "text": "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+      "distractor": true
+    },
+    {
+      "id": "d11",
+      "title": "Vector norms",
+      "text": "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself.",
+      "distractor": true
+    },
+    {
+      "id": "d12",
+      "title": "Probability likelihood",
+      "text": "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+      "distractor": true
+    },
+    {
+      "id": "d13",
+      "title": "Variance and covariance",
+      "text": "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+      "distractor": true
+    },
+    {
+      "id": "d14",
+      "title": "Model validation",
+      "text": "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+      "distractor": true
+    },
+    {
+      "id": "d15",
+      "title": "Classification metrics",
+      "text": "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified.",
+      "distractor": true
+    },
+    {
+      "id": "d16",
+      "title": "Training gradients",
+      "text": "Automatic differentiation computes derivatives through a computation graph. Backpropagation applies the chain rule in reverse to calculate parameter gradients.",
+      "distractor": true
+    },
+    {
+      "id": "d17",
+      "title": "Database constraints",
+      "text": "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values.",
+      "distractor": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "query": "What does backpropagation compute?",
+      "relevant_ids": [
+        "d1"
+      ],
+      "expected_terms": [
+        "gradients"
+      ]
+    },
+    {
+      "id": "q2",
+      "query": "How does gradient descent update weights?",
+      "relevant_ids": [
+        "d1"
+      ],
+      "expected_terms": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "q3",
+      "query": "What can reveal overfitting?",
+      "relevant_ids": [
+        "d1"
+      ],
+      "expected_terms": [
+        "validation"
+      ]
+    },
+    {
+      "id": "q4",
+      "query": "What are neural networks made of?",
+      "relevant_ids": [
+        "d1"
+      ],
+      "expected_terms": [
+        "layers"
+      ]
+    },
+    {
+      "id": "q5",
+      "query": "What quantity is differentiated during backpropagation?",
+      "relevant_ids": [
+        "d1"
+      ],
+      "expected_terms": [
+        "loss"
+      ]
+    },
+    {
+      "id": "q6",
+      "query": "What uniquely identifies a row?",
+      "relevant_ids": [
+        "d2"
+      ],
+      "expected_terms": [
+        "primary key"
+      ]
+    },
+    {
+      "id": "q7",
+      "query": "What does a foreign key reference?",
+      "relevant_ids": [
+        "d2"
+      ],
+      "expected_terms": [
+        "another table"
+      ]
+    },
+    {
+      "id": "q8",
+      "query": "What is the cost of an index?",
+      "relevant_ids": [
+        "d2"
+      ],
+      "expected_terms": [
+        "write overhead"
+      ]
+    },
+    {
+      "id": "q9",
+      "query": "What does a transaction group?",
+      "relevant_ids": [
+        "d2"
+      ],
+      "expected_terms": [
+        "operations"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "How can database reads be accelerated?",
+      "relevant_ids": [
+        "d2"
+      ],
+      "expected_terms": [
+        "index"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "What operations does a vector space support?",
+      "relevant_ids": [
+        "d3"
+      ],
+      "expected_terms": [
+        "scalar multiplication"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "How is a dot product computed?",
+      "relevant_ids": [
+        "d3"
+      ],
+      "expected_terms": [
+        "coordinates"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "What does the identity matrix do?",
+      "relevant_ids": [
+        "d3"
+      ],
+      "expected_terms": [
+        "unchanged"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "What is an eigenvector?",
+      "relevant_ids": [
+        "d3"
+      ],
+      "expected_terms": [
+        "scalar"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "What remains unchanged under identity multiplication?",
+      "relevant_ids": [
+        "d3"
+      ],
+      "expected_terms": [
+        "vector"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "What is conditional probability?",
+      "relevant_ids": [
+        "d4"
+      ],
+      "expected_terms": [
+        "given"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "What does Bayes theorem update?",
+      "relevant_ids": [
+        "d4"
+      ],
+      "expected_terms": [
+        "prior"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "How is joint probability computed for independent events?",
+      "relevant_ids": [
+        "d4"
+      ],
+      "expected_terms": [
+        "product"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "What does variance measure?",
+      "relevant_ids": [
+        "d4"
+      ],
+      "expected_terms": [
+        "squared deviation"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "Which theorem uses likelihood and evidence?",
+      "relevant_ids": [
+        "d4"
+      ],
+      "expected_terms": [
+        "Bayes"
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "What does the training split fit?",
+      "relevant_ids": [
+        "d5"
+      ],
+      "expected_terms": [
+        "parameters"
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "Which split supports model selection?",
+      "relevant_ids": [
+        "d5"
+      ],
+      "expected_terms": [
+        "validation"
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "When is the test split used?",
+      "relevant_ids": [
+        "d5"
+      ],
+      "expected_terms": [
+        "after selection"
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "How is precision calculated?",
+      "relevant_ids": [
+        "d5"
+      ],
+      "expected_terms": [
+        "predicted positives"
+      ]
+    },
+    {
+      "id": "q25",
+      "query": "How is recall calculated?",
+      "relevant_ids": [
+        "d5"
+      ],
+      "expected_terms": [
+        "actual positives"
+      ]
+    }
+  ]
+}

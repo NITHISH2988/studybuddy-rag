@@ -1,4 +1,33 @@
+---
+title: StudyBuddy RAG
+emoji: 📚
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # StudyBuddy RAG
+
+## Deployment (Vercel + Hugging Face Spaces)
+
+The frontend can be built as static HTML, CSS and JavaScript on Vercel. The
+Docker Space runs the FastAPI backend on port 7860.
+
+1. Create a Docker Space and set `GEMINI_API_KEY` as a Space secret if you
+   want Gemini synthesis. Without a key the backend can use its extractive fallback.
+2. In the GitHub repository's Actions secrets, set `HF_TOKEN` to a token with
+   write access to the Space and `HF_SPACE_REPO` to `owner/space-name`.
+   Push to `main` or `release-candidate/initial` to sync the repository.
+   The workflow preserves the Space's Git history and pushes normally.
+3. Import the repository into Vercel and set `STUDYBUDDY_API_URL` to the
+   Space's HTTPS application URL. The build injects it into the static page.
+   Leave it empty when serving the frontend directly from FastAPI.
+
+Separate-origin hosting also requires the backend to permit requests from the
+frontend origin. Cross-origin access is not configured by this change, so
+the split deployment needs that configuration before browser requests will work.
+The workflow requires the GitHub secrets to be set before a matching push.
 
 A local study workspace for asking questions across notes and inspecting the passages behind each answer.
 
@@ -8,7 +37,7 @@ A local study workspace for asking questions across notes and inspecting the pas
 
 I wanted a way to search my study notes using natural questions and see where the answer came from. StudyBuddy indexes documents with embeddings, retrieves similar passages from SQLite, and returns source excerpts alongside the answer.
 
-The default mode returns retrieved passages directly. For generated answers, I can connect a local Ollama chat model. The interface shows the generator used for each response.
+The default `auto` mode selects Gemini when its key is configured, then Groq, then a reachable Ollama model. Without a configured model it returns retrieved excerpts. The interface shows the generator used for each response. Cloud generation sends the question and retrieved excerpts to the selected provider.
 
 ## Features
 
@@ -19,6 +48,8 @@ The default mode returns retrieved passages directly. For generated answers, I c
 - Inspect ranked source excerpts and similarity scores
 - Delete individual documents from the local library
 - Optional Ollama chat generation with source labels
+- Gemini and Groq REST generation with an extractive fallback on provider errors
+- Cited synthesis and a lexical citation support score
 - Retrieval evaluation using Recall@k and MRR@k
 - FastAPI documentation, Docker configuration and GitHub Actions
 
@@ -43,7 +74,9 @@ python -m pip install -e ".[dev]"
 python -m uvicorn studybuddy.api:app --reload
 ```
 
-Open http://127.0.0.1:8000/ and select **Load sample notes**. Choose a suggested question and select **Ask question**. Expand a source to inspect its excerpt.
+Open http://127.0.0.1:8000/ and choose a suggested question. On startup, an empty library is seeded with the three sample notes. **Load sample notes** can restore missing samples. Expand a source to inspect its excerpt.
+
+Automatic seeding does not make the library read-only. The `STUDYBUDDY_READONLY_DEMO` flag is not implemented in this version. Keep the app local until the requested write restrictions are implemented and verified.
 
 The first indexing operation loads `sentence-transformers/all-MiniLM-L6-v2`. It downloads model weights if they are not cached, so the first request can take longer and requires internet access. The default answer mode does not require an API key.
 
@@ -57,7 +90,9 @@ flowchart LR
   Q[Question] --> E[Embed query]
   E --> F[Cosine ranking]
   D --> F
-  F --> G[Extractive or Ollama answer]
+  W[Optional Wikipedia fetch] --> F
+  F --> I[Hybrid scoring and feedback shrinkage]
+  I --> G[Gemini, Groq, Ollama or extractive answer]
   G --> H[Answer and source excerpts]
 ```
 
@@ -94,6 +129,16 @@ Restart the API after changing settings. To use Ollama embeddings as well, set `
 
 ## Evaluate retrieval
 
+Run the curated 25-query benchmark from the repository root with `python -m studybuddy.benchmark`. The following results came from a local run with the cached MiniLM encoder.
+
+| Method | Recall@3 | MRR@3 | Avg Faithfulness | p95 Latency (ms) |
+|---|---:|---:|---:|---:|
+| Dense-Only Retrieval (MiniLM-L6-v2) | 0.960 | 0.727 | 1.000 | 18.87 |
+| Hybrid Retrieval (0.7 Dense + 0.3 Lexical Overlap) | 1.000 | 0.800 | 1.000 | 17.45 |
+| Hybrid + Simulated Feedback Re-ranking | 1.000 | 0.773 | 1.000 | 19.10 |
+
+The dataset contains five original notes, twelve related distractor passages and 25 hand-written queries. Labels identify relevant documents. Feedback priors are synthetic and fixed. Latency includes query encoding and ranking on the local machine and will vary. Prefix citations now apply to their full passage, correcting the previous score of 0.238. The faithfulness score measures lexical overlap in cited sentences. It can miss paraphrases, contradictions and unsupported claims. The benchmark uses extractive output and does not measure cloud model quality. The simulated feedback method did not improve MRR over hybrid retrieval in this run.
+
 Save the chunk IDs returned by ingestion and submit labeled queries to `/evaluate`. Recall@k measures the fraction of labeled relevant chunks retrieved. MRR@k measures the reciprocal rank of the first relevant result, averaged across queries. These metrics do not measure answer faithfulness.
 
 ## Verification and limits
@@ -114,10 +159,16 @@ The app has no authentication or separate user accounts. Run it on a trusted loc
 
 ```powershell
 docker build -t studybuddy-rag .
-docker run --rm -p 127.0.0.1:8000:8000 -v "${PWD}/artifacts:/app/artifacts" studybuddy-rag
+docker run --rm -p 127.0.0.1:7860:7860 -v "${PWD}/artifacts:/app/artifacts" studybuddy-rag
 ```
 
-The container needs network access for the first model download unless the model cache is mounted. Container builds and live Ollama generation have not been verified in this update.
+The Docker build downloads MiniLM into the image. Container builds and live cloud generation have not been verified in this update.
+
+## Hugging Face Spaces
+
+Use the [Docker Space setup guide](https://huggingface.co/docs/hub/spaces-sdks-docker) to create a Docker Space with the free CPU hardware option. The README metadata selects the Docker SDK and port 7860. Add the repository files to the Space, then set `GEMINI_API_KEY` or `GROQ_API_KEY` in Space secrets if you want cloud synthesis. Free provider quotas and availability vary.
+
+The current document store is shared. Workspace IDs currently scope feedback only. Public multi-tenant document isolation and authenticated access remain unfinished. Keep this version local until those requirements are implemented and reviewed. Space disk storage can be ephemeral.
 
 ## Further reading
 
