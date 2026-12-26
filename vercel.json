@@ -1,9 +1,10 @@
 {
-  "framework": null,
-  "installCommand": "true",
-  "buildCommand": "node scripts/build-vercel.mjs",
-  "outputDirectory": "src/studybuddy/static",
+  "buildCommand": "bash scripts/build-vercel.sh",
+  "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/assets/:path*", "destination": "/:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://hf.space*"
+    }
   ]
 }
