@@ -14,6 +14,35 @@ CATEGORIES = ("direct", "paraphrase", "multi", "negative")
 METHODS = ("Dense", "Hybrid", "Hybrid + simulated feedback")
 
 
+def score_documents(
+    query, docs, vectors, vector, method_index, prior, *, components=False
+):
+    """Benchmark scoring shared with the diagnostic report."""
+    dense = vectors @ vector
+    overlap = None
+    if method_index or components:
+        words = content_words(query)
+        overlap = np.asarray(
+            [
+                len(words & content_words(d["title"] + " " + d["text"]))
+                / max(1, len(words))
+                for d in docs
+            ]
+        )
+    scores = dense.copy()
+    if method_index:
+        scores = 0.7 * dense + 0.3 * overlap
+    if method_index == 2:
+        scores = scores + 0.2 * prior
+    return scores, dense, overlap
+
+
+def ranked_indices(scores, threshold):
+    return [
+        int(i) for i in np.argsort(-scores, kind="stable") if scores[i] >= threshold
+    ][:3]
+
+
 def run(dataset, embedder=None, threshold=0.2):
     embedder = embedder or SentenceTransformerEmbedder()
     docs = dataset["documents"]
@@ -28,28 +57,18 @@ def run(dataset, embedder=None, threshold=0.2):
         for query in queries:
             start = time.perf_counter()
             vector = normalize(embedder.embed([query["query"]]))[0]
-            scores = vectors @ vector
-            if method_index:
-                words = content_words(query["query"])
-                overlap = np.asarray(
-                    [
-                        len(words & content_words(d["title"] + " " + d["text"]))
-                        / max(1, len(words))
-                        for d in docs
-                    ]
-                )
-                scores = 0.7 * scores + 0.3 * overlap
-            if method_index == 2:
-                scores = scores + 0.2 * prior
-            order = [
-                int(i)
-                for i in np.argsort(-scores, kind="stable")
-                if scores[i] >= threshold
-            ][:3]
+            scores, _, _ = score_documents(
+                query["query"], docs, vectors, vector, method_index, prior
+            )
+            order = ranked_indices(scores, threshold)
             elapsed = (time.perf_counter() - start) * 1000
             relevant = set(query["relevant_doc_ids"])
             found = [docs[i]["id"] for i in order]
-            row = {"category": query["category"], "latency": elapsed}
+            row = {
+                "category": query["category"],
+                "difficulty": query.get("difficulty"),
+                "latency": elapsed,
+            }
             if relevant:
                 row["recall"] = len(relevant.intersection(found)) / len(relevant)
                 row["mrr"] = next(
@@ -63,11 +82,19 @@ def run(dataset, embedder=None, threshold=0.2):
             else:
                 row["abstained"] = float(not order)
             rows.append(row)
-        for category in (*CATEGORIES, "overall"):
+        for category in (*CATEGORIES, "negative_easy", "negative_hard", "overall"):
             subset = (
                 rows
                 if category == "overall"
-                else [r for r in rows if r["category"] == category]
+                else [
+                    r
+                    for r in rows
+                    if r["category"] == category
+                    or (
+                        r["category"] == "negative"
+                        and category == "negative_" + (r["difficulty"] or "")
+                    )
+                ]
             )
             if not subset:
                 continue

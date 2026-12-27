@@ -519,60 +519,280 @@
       "id": "q51",
       "category": "negative",
       "query": "What is the capital of Peru?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q52",
       "category": "negative",
       "query": "How do coral reefs reproduce?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q53",
       "category": "negative",
       "query": "Who composed the Brandenburg concertos?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q54",
       "category": "negative",
       "query": "What temperature does water freeze at Celsius?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q55",
       "category": "negative",
       "query": "How do sourdough starters ferment?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q56",
       "category": "negative",
       "query": "What are the moons of Jupiter called?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q57",
       "category": "negative",
       "query": "When was the first Olympic marathon held?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q58",
       "category": "negative",
       "query": "How do migratory birds navigate using stars?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q59",
       "category": "negative",
       "query": "What ingredients are in a traditional miso soup?",
-      "relevant_doc_ids": []
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
     },
     {
       "id": "q60",
       "category": "negative",
       "query": "How does a barometer measure atmospheric pressure?",
+      "relevant_doc_ids": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "q61",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What numerical learning rate should gradient descent use for the neural network in these notes?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q62",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How many layers and hidden units does the neural network described here have?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q63",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the validation loss after epoch 12 in the described training run?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q64",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which optimizer and momentum coefficient were used in the described experiment?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q65",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What batch size was used to compute the batch normalization statistics?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q66",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which activation function was used in the neural network?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q67",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What exact loss function was minimized during training?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q68",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How many examples were assigned to the training, validation and test splits?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q69",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the measured precision of the classifier on the test split?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q70",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the classifier's confusion matrix on the validation split?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q71",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which threshold was used to turn classifier scores into positive predictions?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q72",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the recall improvement after changing the model settings?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q73",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which regularization coefficient was used to prevent overfitting?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q74",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What confidence interval was reported for the test performance estimate?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q75",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which database engine and version were used for the indexed tables?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q76",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How many milliseconds did an index save on the measured read workload?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q77",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How much additional storage did the database index consume?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q78",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which isolation level did the example transaction actually use?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q79",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which transaction was rolled back after the foreign key violation?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q80",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What SQL statement created the primary key in the example table?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q81",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How many rows were in the table before the index was created?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q82",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What numerical coordinates were used for the dot product example?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q83",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What were the eigenvalues of the matrix used in the example?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q84",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "Which basis was chosen for the vector space example?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q85",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the determinant of the identity matrix in the example?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q86",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What numerical prior and likelihood were used in the Bayes theorem example?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q87",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What was the posterior probability after observing the example evidence?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q88",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "How many independent events were in the probability experiment?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q89",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What sample size was used to estimate the variance?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q90",
+      "category": "negative",
+      "difficulty": "hard",
+      "query": "What covariance value was measured between the two example variables?",
       "relevant_doc_ids": []
     }
   ]

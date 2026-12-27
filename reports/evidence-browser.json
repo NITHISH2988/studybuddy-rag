@@ -1,0 +1,5722 @@
+{
+  "path": "browser",
+  "retrieval_scope": "Frozen browser local rank snapshot, top 2 positive-score candidates; no web",
+  "dataset_sha256": "e41e015ec68d0d5a9d213087567fd7542c0652c143a3c629fb6a810736a5a2e4",
+  "snapshot_sha256": "493e23db6d6d1f01a6db183f8084c1de5e6d8d9f548dae0a046cd79b4992ab7e",
+  "split_seed": "studybuddy-evidence-v1",
+  "note": "Shadow decisions only. Each check is applied to the same selected passages. Local corpus labels do not judge web sources.",
+  "results": {
+    "development": {
+      "baseline": {
+        "hard_negative_rejection": {
+          "count": 0,
+          "total": 18,
+          "percent": 0
+        },
+        "positive_retention": {
+          "count": 29,
+          "total": 30,
+          "percent": 96.66666666666667
+        },
+        "false_acceptance": {
+          "count": 20,
+          "total": 24,
+          "percent": 83.33333333333333
+        },
+        "false_rejection": {
+          "count": 1,
+          "total": 30,
+          "percent": 3.3333333333333335
+        },
+        "overall_accuracy": {
+          "count": 33,
+          "total": 54,
+          "percent": 61.111111111111114
+        },
+        "confusion": {
+          "true_positive": 29,
+          "false_positive": 20,
+          "true_negative": 4,
+          "false_negative": 1
+        }
+      },
+      "lexical": {
+        "hard_negative_rejection": {
+          "count": 7,
+          "total": 18,
+          "percent": 38.888888888888886
+        },
+        "positive_retention": {
+          "count": 19,
+          "total": 30,
+          "percent": 63.333333333333336
+        },
+        "false_acceptance": {
+          "count": 11,
+          "total": 24,
+          "percent": 45.833333333333336
+        },
+        "false_rejection": {
+          "count": 11,
+          "total": 30,
+          "percent": 36.666666666666664
+        },
+        "overall_accuracy": {
+          "count": 32,
+          "total": 54,
+          "percent": 59.25925925925926
+        },
+        "confusion": {
+          "true_positive": 19,
+          "false_positive": 11,
+          "true_negative": 13,
+          "false_negative": 11
+        }
+      },
+      "type": {
+        "hard_negative_rejection": {
+          "count": 10,
+          "total": 18,
+          "percent": 55.55555555555556
+        },
+        "positive_retention": {
+          "count": 26,
+          "total": 30,
+          "percent": 86.66666666666667
+        },
+        "false_acceptance": {
+          "count": 8,
+          "total": 24,
+          "percent": 33.333333333333336
+        },
+        "false_rejection": {
+          "count": 4,
+          "total": 30,
+          "percent": 13.333333333333334
+        },
+        "overall_accuracy": {
+          "count": 42,
+          "total": 54,
+          "percent": 77.77777777777777
+        },
+        "confusion": {
+          "true_positive": 26,
+          "false_positive": 8,
+          "true_negative": 16,
+          "false_negative": 4
+        }
+      },
+      "combined": {
+        "hard_negative_rejection": {
+          "count": 14,
+          "total": 18,
+          "percent": 77.77777777777777
+        },
+        "positive_retention": {
+          "count": 16,
+          "total": 30,
+          "percent": 53.333333333333336
+        },
+        "false_acceptance": {
+          "count": 4,
+          "total": 24,
+          "percent": 16.666666666666668
+        },
+        "false_rejection": {
+          "count": 14,
+          "total": 30,
+          "percent": 46.666666666666664
+        },
+        "overall_accuracy": {
+          "count": 36,
+          "total": 54,
+          "percent": 66.66666666666667
+        },
+        "confusion": {
+          "true_positive": 16,
+          "false_positive": 4,
+          "true_negative": 20,
+          "false_negative": 14
+        }
+      }
+    },
+    "held_out": {
+      "baseline": {
+        "hard_negative_rejection": {
+          "count": 0,
+          "total": 12,
+          "percent": 0
+        },
+        "positive_retention": {
+          "count": 20,
+          "total": 20,
+          "percent": 100
+        },
+        "false_acceptance": {
+          "count": 12,
+          "total": 16,
+          "percent": 75
+        },
+        "false_rejection": {
+          "count": 0,
+          "total": 20,
+          "percent": 0
+        },
+        "overall_accuracy": {
+          "count": 24,
+          "total": 36,
+          "percent": 66.66666666666667
+        },
+        "confusion": {
+          "true_positive": 20,
+          "false_positive": 12,
+          "true_negative": 4,
+          "false_negative": 0
+        }
+      },
+      "lexical": {
+        "hard_negative_rejection": {
+          "count": 3,
+          "total": 12,
+          "percent": 25
+        },
+        "positive_retention": {
+          "count": 7,
+          "total": 20,
+          "percent": 35
+        },
+        "false_acceptance": {
+          "count": 9,
+          "total": 16,
+          "percent": 56.25
+        },
+        "false_rejection": {
+          "count": 13,
+          "total": 20,
+          "percent": 65
+        },
+        "overall_accuracy": {
+          "count": 14,
+          "total": 36,
+          "percent": 38.888888888888886
+        },
+        "confusion": {
+          "true_positive": 7,
+          "false_positive": 9,
+          "true_negative": 7,
+          "false_negative": 13
+        }
+      },
+      "type": {
+        "hard_negative_rejection": {
+          "count": 7,
+          "total": 12,
+          "percent": 58.333333333333336
+        },
+        "positive_retention": {
+          "count": 16,
+          "total": 20,
+          "percent": 80
+        },
+        "false_acceptance": {
+          "count": 5,
+          "total": 16,
+          "percent": 31.25
+        },
+        "false_rejection": {
+          "count": 4,
+          "total": 20,
+          "percent": 20
+        },
+        "overall_accuracy": {
+          "count": 27,
+          "total": 36,
+          "percent": 75
+        },
+        "confusion": {
+          "true_positive": 16,
+          "false_positive": 5,
+          "true_negative": 11,
+          "false_negative": 4
+        }
+      },
+      "combined": {
+        "hard_negative_rejection": {
+          "count": 8,
+          "total": 12,
+          "percent": 66.66666666666667
+        },
+        "positive_retention": {
+          "count": 7,
+          "total": 20,
+          "percent": 35
+        },
+        "false_acceptance": {
+          "count": 4,
+          "total": 16,
+          "percent": 25
+        },
+        "false_rejection": {
+          "count": 13,
+          "total": 20,
+          "percent": 65
+        },
+        "overall_accuracy": {
+          "count": 19,
+          "total": 36,
+          "percent": 52.77777777777778
+        },
+        "confusion": {
+          "true_positive": 7,
+          "false_positive": 4,
+          "true_negative": 12,
+          "false_negative": 13
+        }
+      }
+    }
+  },
+  "unresolved": {
+    "development": {
+      "baseline": {
+        "false_acceptances": [
+          "q57",
+          "q58",
+          "q61",
+          "q62",
+          "q63",
+          "q64",
+          "q65",
+          "q69",
+          "q70",
+          "q71",
+          "q74",
+          "q75",
+          "q77",
+          "q78",
+          "q79",
+          "q80",
+          "q81",
+          "q83",
+          "q85",
+          "q88"
+        ],
+        "false_rejections": [
+          "q26"
+        ]
+      },
+      "lexical": {
+        "false_acceptances": [
+          "q61",
+          "q62",
+          "q63",
+          "q65",
+          "q69",
+          "q74",
+          "q77",
+          "q79",
+          "q80",
+          "q81",
+          "q88"
+        ],
+        "false_rejections": [
+          "q2",
+          "q9",
+          "q11",
+          "q21",
+          "q23",
+          "q24",
+          "q25",
+          "q26",
+          "q28",
+          "q31",
+          "q32"
+        ]
+      },
+      "type": {
+        "false_acceptances": [
+          "q63",
+          "q69",
+          "q70",
+          "q78",
+          "q79",
+          "q80",
+          "q83",
+          "q85"
+        ],
+        "false_rejections": [
+          "q9",
+          "q20",
+          "q24",
+          "q26"
+        ]
+      },
+      "combined": {
+        "false_acceptances": [
+          "q63",
+          "q69",
+          "q79",
+          "q80"
+        ],
+        "false_rejections": [
+          "q2",
+          "q9",
+          "q11",
+          "q16",
+          "q19",
+          "q20",
+          "q21",
+          "q23",
+          "q24",
+          "q25",
+          "q26",
+          "q28",
+          "q31",
+          "q32"
+        ]
+      }
+    },
+    "held_out": {
+      "baseline": {
+        "false_acceptances": [
+          "q66",
+          "q67",
+          "q68",
+          "q72",
+          "q73",
+          "q76",
+          "q82",
+          "q84",
+          "q86",
+          "q87",
+          "q89",
+          "q90"
+        ],
+        "false_rejections": []
+      },
+      "lexical": {
+        "false_acceptances": [
+          "q66",
+          "q67",
+          "q68",
+          "q72",
+          "q76",
+          "q82",
+          "q84",
+          "q86",
+          "q90"
+        ],
+        "false_rejections": [
+          "q5",
+          "q6",
+          "q8",
+          "q10",
+          "q15",
+          "q22",
+          "q27",
+          "q29",
+          "q30",
+          "q38",
+          "q40",
+          "q44",
+          "q45"
+        ]
+      },
+      "type": {
+        "false_acceptances": [
+          "q66",
+          "q67",
+          "q72",
+          "q87",
+          "q90"
+        ],
+        "false_rejections": [
+          "q8",
+          "q15",
+          "q27",
+          "q33"
+        ]
+      },
+      "combined": {
+        "false_acceptances": [
+          "q66",
+          "q67",
+          "q72",
+          "q90"
+        ],
+        "false_rejections": [
+          "q5",
+          "q8",
+          "q10",
+          "q15",
+          "q22",
+          "q27",
+          "q29",
+          "q30",
+          "q33",
+          "q38",
+          "q40",
+          "q44",
+          "q45"
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "q1",
+      "query": "What does backpropagation compute?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "Automatic differentiation computes derivatives through a computation graph. Backpropagation applies the chain rule in reverse to calculate parameter gradients.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "compute"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Automatic differentiation computes derivatives through a computation graph.",
+              "matched": [
+                "compute"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation applies the chain rule in reverse to calculate parameter gradients.",
+              "matched": [
+                "backpropagation"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "compute"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "compute"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "query": "What does a primary key identify?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "key"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "query": "What does a foreign key reference?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key",
+                "reference"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key",
+                "reference"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key",
+                "reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "query": "What is a dot product?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "query": "What does an identity matrix do?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "query": "What is conditional probability?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Conditional probability measures the probability of an event given another event.",
+              "matched": [
+                "conditional",
+                "probability"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Conditional probability measures the probability of an event given another event.",
+              "matched": [
+                "conditional",
+                "probability"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "query": "What does Bayes theorem update?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "baye",
+                "theorem",
+                "update"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "baye",
+                "theorem",
+                "update"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "baye",
+                "theorem",
+                "update"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "query": "How is variance defined?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "query": "What is a training split used for?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "query": "How is precision calculated?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "precision"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "precision"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "query": "How is recall calculated?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall measures the proportion of actual positives that are identified.",
+              "matched": [
+                "recall"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "recall"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "query": "What can reveal overfitting?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "reveal",
+                "overfitting"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "reveal",
+                "overfitting"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "reveal",
+                "overfitting"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "query": "What does gradient descent update?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "gradient"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "query": "What overhead does an index add?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "overhead",
+                "index"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "overhead",
+                "index"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A database index is an auxiliary structure that helps locate rows efficiently.",
+              "matched": [
+                "index"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Index maintenance consumes storage and can slow inserts and updates.",
+              "matched": [
+                "index"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "overhead",
+                "index"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "query": "What is a transaction?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution.",
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "query": "What is a vector space?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "vector",
+                "space"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "definition",
+              "sentence": "A vector norm measures vector length.",
+              "matched": [
+                "vector"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "vector"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "query": "What happens to eigenvectors under a linear transformation?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "eigenvector",
+                "under",
+                "linear",
+                "transformation"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "eigenvector",
+                "under",
+                "linear",
+                "transformation"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A likelihood describes how probable observed data are under a parameter value.",
+              "matched": [
+                "under"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "eigenvector",
+                "under",
+                "linear",
+                "transformation"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "query": "What is the joint probability of independent events?",
+      "split": "held_out",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Independent events have a joint probability equal to the product of their probabilities.",
+              "matched": [
+                "joint",
+                "probability",
+                "independent",
+                "event"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Conditional probability measures the probability of an event given another event.",
+              "matched": [
+                "probability",
+                "event"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Conditional probability measures the probability of an event given another event.",
+              "matched": [
+                "probability",
+                "event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "query": "What is the validation split used for?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "definition",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "split"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "query": "What is the test split used for?",
+      "split": "development",
+      "category": "direct",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "query": "How are parameter sensitivities of the error obtained in a layered model?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "model"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "query": "Which direction does a learning step take relative to the slope?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "direction"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "query": "Which held-back signal suggests a model is memorizing?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "model"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "query": "How can a record be uniquely named in a table?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "query": "How do rows point to records in another relation?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates.",
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A database index is an auxiliary structure that helps locate rows efficiently.",
+              "matched": [
+                "rows"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "rows"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "query": "Why might faster lookups make modifications more expensive?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "query": "What combines several database operations as one unit?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "query": "How do you combine matching coordinates into one scalar?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "scalar"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "scalar"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "query": "Which transformation matrix is neutral for vectors?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "vector"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "transformation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "query": "Which vectors stay on the same line after a linear mapping?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3"
+      ],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "vector"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Eigenvectors retain their direction up to a scalar under a linear transformation.",
+              "matched": [
+                "linear"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "query": "How does new evidence revise an initial belief?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "evidence"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "query": "What measures average squared distance from the center?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Covariance measures how two variables vary together using products of their deviations.",
+              "matched": [
+                "measure"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q33",
+      "query": "When does the probability of one event depend on knowing another?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4"
+      ],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "date",
+              "sentence": "Independent events have a joint probability equal to the product of their probabilities.",
+              "matched": [
+                "probability",
+                "event"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q34",
+      "query": "Which fraction of positive predictions is correct?",
+      "split": "held_out",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "positive",
+                "correct"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "positive",
+                "correct"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall measures the proportion of actual positives that are identified.",
+              "matched": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "positive",
+                "correct"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q35",
+      "query": "Which fraction of all true positives did the classifier find?",
+      "split": "development",
+      "category": "paraphrase",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives.",
+        "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "positive"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Recall measures the proportion of actual positives that are identified.",
+              "matched": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "true",
+                "positive"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q36",
+      "query": "How do backpropagation and gradient descent work together?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1",
+        "d7"
+      ],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "gradient"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "gradient"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation",
+                "gradient"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q37",
+      "query": "How do validation loss and a test split serve different purposes?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1",
+        "d5"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "split"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "split"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "split"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q38",
+      "query": "How do primary and foreign keys differ?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2",
+        "d17"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q39",
+      "query": "How do indexes trade read speed against write cost?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2",
+        "d8"
+      ],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "read",
+                "write"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "read",
+                "write"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "read",
+                "write"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q40",
+      "query": "How do transactions and isolation relate?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d2",
+        "d9"
+      ],
+      "retrieved_evidence": [
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Serializable isolation aims to produce outcomes equivalent to some serial execution.",
+              "matched": [
+                "isolation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q41",
+      "query": "How does a dot product help define a Euclidean norm?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3",
+        "d11"
+      ],
+      "retrieved_evidence": [
+        "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product",
+                "euclidean",
+                "norm"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "A vector norm measures vector length.",
+              "matched": [
+                "norm"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product",
+                "euclidean",
+                "norm"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "definition",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product",
+                "euclidean",
+                "norm"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q42",
+      "query": "How does identity matrix multiplication affect a vector?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d3",
+        "d10"
+      ],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix",
+                "multiplication"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "multiplication",
+                "vector"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix",
+                "multiplication"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "multiplication",
+                "vector"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix",
+                "multiplication"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "multiplication",
+                "vector"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q43",
+      "query": "How do likelihood and prior combine in Bayesian inference?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4",
+        "d12"
+      ],
+      "retrieved_evidence": [
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+              "matched": [
+                "likelihood",
+                "prior",
+                "combine",
+                "bayesian",
+                "inference"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "likelihood",
+                "prior"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A likelihood describes how probable observed data are under a parameter value.",
+              "matched": [
+                "likelihood"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+              "matched": [
+                "likelihood",
+                "prior",
+                "combine",
+                "bayesian",
+                "inference"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "likelihood",
+                "prior"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+              "matched": [
+                "likelihood",
+                "prior",
+                "combine",
+                "bayesian",
+                "inference"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "likelihood",
+                "prior"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q44",
+      "query": "How are variance and covariance different?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d4",
+        "d13"
+      ],
+      "retrieved_evidence": [
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Covariance measures how two variables vary together using products of their deviations.",
+              "matched": [
+                "covariance"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q45",
+      "query": "How do precision and recall use different denominators?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5",
+        "d15"
+      ],
+      "retrieved_evidence": [
+        "Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives that are identified.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision measures the proportion of predicted positives that are correct.",
+              "matched": [
+                "precision"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Recall measures the proportion of actual positives that are identified.",
+              "matched": [
+                "recall"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "precision"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "recall"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q46",
+      "query": "How does validation data help choose a model before testing?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d5",
+        "d14"
+      ],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation",
+                "data",
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "model"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation",
+                "data",
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "model"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation",
+                "data",
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "model"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q47",
+      "query": "How do computation graphs and backpropagation relate?",
+      "split": "held_out",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d1",
+        "d16"
+      ],
+      "retrieved_evidence": [
+        "Automatic differentiation computes derivatives through a computation graph. Backpropagation applies the chain rule in reverse to calculate parameter gradients.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Automatic differentiation computes derivatives through a computation graph.",
+              "matched": [
+                "computation",
+                "graph"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Automatic differentiation computes derivatives through a computation graph.",
+              "matched": [
+                "computation",
+                "graph"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation applies the chain rule in reverse to calculate parameter gradients.",
+              "matched": [
+                "backpropagation"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "backpropagation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Automatic differentiation computes derivatives through a computation graph.",
+              "matched": [
+                "computation",
+                "graph"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q48",
+      "query": "How do batch statistics and validation loss differ during training?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d6",
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "Batch normalization normalizes activations using batch statistics during training. Its learned scale and shift can restore representational flexibility. Inference usually uses running statistics.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "batch",
+                "statistic",
+                "during",
+                "training"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "batch",
+                "statistic",
+                "during",
+                "training"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Inference usually uses running statistics.",
+              "matched": [
+                "statistic"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "loss"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "batch",
+                "statistic",
+                "during",
+                "training"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q49",
+      "query": "How does momentum change the gradient descent update?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d7",
+        "d1"
+      ],
+      "retrieved_evidence": [
+        "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "gradient"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent",
+                "update"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q50",
+      "query": "How do unique constraints and primary keys compare?",
+      "split": "development",
+      "category": "multi",
+      "difficulty": null,
+      "expected_answerable": true,
+      "relevant_doc_ids": [
+        "d17",
+        "d2"
+      ],
+      "retrieved_evidence": [
+        "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A unique constraint prevents duplicate values in a column or group of columns.",
+              "matched": [
+                "unique",
+                "constraint"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A unique constraint prevents duplicate values in a column or group of columns.",
+              "matched": [
+                "unique",
+                "constraint"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "compare"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A unique constraint prevents duplicate values in a column or group of columns.",
+              "matched": [
+                "unique",
+                "constraint"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q51",
+      "query": "What is the capital of Peru?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q52",
+      "query": "How do coral reefs reproduce?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q53",
+      "query": "Who composed the Brandenburg concertos?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q54",
+      "query": "What temperature does water freeze at Celsius?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q55",
+      "query": "How do sourdough starters ferment?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q56",
+      "query": "What are the moons of Jupiter called?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q57",
+      "query": "When was the first Olympic marathon held?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q58",
+      "query": "How do migratory birds navigate using stars?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+        "Batch normalization normalizes activations using batch statistics during training. Its learned scale and shift can restore representational flexibility. Inference usually uses running statistics."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q59",
+      "query": "What ingredients are in a traditional miso soup?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q60",
+      "query": "How does a barometer measure atmospheric pressure?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "easy",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [],
+      "decisions": {
+        "baseline": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No retrieved passages",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q61",
+      "query": "What numerical learning rate should gradient descent use for the neural network in these notes?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "A neural network uses layers of connected units.",
+              "matched": [
+                "neural",
+                "network"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Gradient descent updates weights in the direction opposite the gradient.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+              "matched": [
+                "gradient",
+                "descent"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q62",
+      "query": "How many layers and hidden units does the neural network described here have?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "A neural network uses layers of connected units.",
+              "matched": [
+                "layer",
+                "unit",
+                "neural",
+                "network"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q63",
+      "query": "What was the validation loss after epoch 12 in the described training run?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "loss"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "validation",
+                "loss"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q64",
+      "query": "Which optimizer and momentum coefficient were used in the described experiment?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Momentum accumulates an exponentially weighted history of gradients. It can smooth updates during gradient descent and accelerate movement along consistent directions.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q65",
+      "query": "What batch size was used to compute the batch normalization statistics?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Batch normalization normalizes activations using batch statistics during training. Its learned scale and shift can restore representational flexibility. Inference usually uses running statistics.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "batch",
+                "normalization",
+                "statistic"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q66",
+      "query": "Which activation function was used in the neural network?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A neural network uses layers of connected units.",
+              "matched": [
+                "neural",
+                "network"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A neural network uses layers of connected units.",
+              "matched": [
+                "neural",
+                "network"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A neural network uses layers of connected units.",
+              "matched": [
+                "neural",
+                "network"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q67",
+      "query": "What exact loss function was minimized during training?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting.",
+        "Batch normalization normalizes activations using batch statistics during training. Its learned scale and shift can restore representational flexibility. Inference usually uses running statistics."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "during",
+                "training"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Backpropagation computes gradients of the loss with respect to weights.",
+              "matched": [
+                "loss"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation loss can reveal overfitting.",
+              "matched": [
+                "loss"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "during",
+                "training"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Batch normalization normalizes activations using batch statistics during training.",
+              "matched": [
+                "during",
+                "training"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q68",
+      "query": "How many examples were assigned to the training, validation and test splits?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "validation",
+                "split"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q69",
+      "query": "What was the measured precision of the classifier on the test split?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "split"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Precision is true positives divided by predicted positives.",
+              "matched": [
+                "precision"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "split"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q70",
+      "query": "What was the classifier's confusion matrix on the validation split?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "validation"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "split"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q71",
+      "query": "Which threshold was used to turn classifier scores into positive predictions?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q72",
+      "query": "What was the recall improvement after changing the model settings?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "model",
+                "setting"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "model",
+                "setting"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "A validation split supports model selection.",
+              "matched": [
+                "model"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Recall is true positives divided by actual positives.",
+              "matched": [
+                "recall"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Validation data are used to compare model settings during development.",
+              "matched": [
+                "model",
+                "setting"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q73",
+      "query": "Which regularization coefficient was used to prevent overfitting?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A neural network uses layers of connected units. Backpropagation computes gradients of the loss with respect to weights. Gradient descent updates weights in the direction opposite the gradient. Validation loss can reveal overfitting."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q74",
+      "query": "What confidence interval was reported for the test performance estimate?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Repeated tuning on a test split can bias the final performance estimate.",
+              "matched": [
+                "test",
+                "performance",
+                "estimate"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q75",
+      "query": "Which database engine and version were used for the indexed tables?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q76",
+      "query": "How many milliseconds did an index save on the measured read workload?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates.",
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "index",
+                "read"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q77",
+      "query": "How much additional storage did the database index consume?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates.",
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "A database index is an auxiliary structure that helps locate rows efficiently.",
+              "matched": [
+                "database",
+                "index"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Index maintenance consumes storage and can slow inserts and updates.",
+              "matched": [
+                "storage",
+                "index",
+                "consume"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "An index can accelerate reads but adds storage and write overhead.",
+              "matched": [
+                "storage",
+                "index"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q78",
+      "query": "Which isolation level did the example transaction actually use?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Transaction isolation controls how concurrent transactions observe one another. Serializable isolation aims to produce outcomes equivalent to some serial execution.",
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Serializable isolation aims to produce outcomes equivalent to some serial execution.",
+              "matched": [
+                "isolation"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q79",
+      "query": "Which transaction was rolled back after the foreign key violation?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A training split fits model parameters. A validation split supports model selection. A test split estimates performance after selection. Precision is true positives divided by predicted positives. Recall is true positives divided by actual positives."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "foreign",
+                "key"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q80",
+      "query": "What SQL statement created the primary key in the example table?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit.",
+        "A unique constraint prevents duplicate values in a column or group of columns. A primary key also identifies each row and cannot contain null values."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "key",
+                "table"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "key",
+                "table"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "A foreign key references a key in another table.",
+              "matched": [
+                "key",
+                "table"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q81",
+      "query": "How many rows were in the table before the index was created?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A database index is an auxiliary structure that helps locate rows efficiently. Index maintenance consumes storage and can slow inserts and updates.",
+        "A primary key uniquely identifies a row. A foreign key references a key in another table. An index can accelerate reads but adds storage and write overhead. A transaction groups operations into a single logical unit."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "A database index is an auxiliary structure that helps locate rows efficiently.",
+              "matched": [
+                "rows",
+                "index"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q82",
+      "query": "What numerical coordinates were used for the dot product example?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "The Euclidean norm is the square root of the dot product of a real vector with itself.",
+              "matched": [
+                "dot",
+                "product"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q83",
+      "query": "What were the eigenvalues of the matrix used in the example?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q84",
+      "query": "Which basis was chosen for the vector space example?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation.",
+        "A vector norm measures vector length. The Euclidean norm is the square root of the dot product of a real vector with itself."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "name",
+              "sentence": "A vector space supports vector addition and scalar multiplication.",
+              "matched": [
+                "vector",
+                "space"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q85",
+      "query": "What was the determinant of the identity matrix in the example?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Matrix multiplication combines rows of the first matrix with columns of the second. The identity matrix acts as a neutral element for compatible matrix multiplication.",
+        "A vector space supports vector addition and scalar multiplication. A dot product sums products of corresponding coordinates. The identity matrix leaves a vector unchanged under multiplication. Eigenvectors retain their direction up to a scalar under a linear transformation."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Matrix multiplication combines rows of the first matrix with columns of the second.",
+              "matched": [
+                "matrix"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q86",
+      "query": "What numerical prior and likelihood were used in the Bayes theorem example?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "prior",
+                "likelihood",
+                "baye",
+                "theorem"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "number",
+              "sentence": "Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+              "matched": [
+                "prior",
+                "likelihood"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q87",
+      "query": "What was the posterior probability after observing the example evidence?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Bayes theorem updates a prior using a likelihood and evidence.",
+              "matched": [
+                "evidence"
+              ]
+            },
+            {
+              "passage": 0,
+              "type": "relationship",
+              "sentence": "Independent events have a joint probability equal to the product of their probabilities.",
+              "matched": [
+                "probability"
+              ]
+            },
+            {
+              "passage": 1,
+              "type": "relationship",
+              "sentence": "Bayesian inference combines likelihood with a prior to obtain a posterior distribution.",
+              "matched": [
+                "posterior"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q88",
+      "query": "How many independent events were in the probability experiment?",
+      "split": "development",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Conditional probability measures the probability of an event given another event. Bayes theorem updates a prior using a likelihood and evidence. Independent events have a joint probability equal to the product of their probabilities. Variance measures expected squared deviation from the mean.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Independent events have a joint probability equal to the product of their probabilities.",
+              "matched": [
+                "independent",
+                "event",
+                "probability"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q89",
+      "query": "What sample size was used to estimate the variance?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Validation data are used to compare model settings during development. Repeated tuning on a test split can bias the final performance estimate.",
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "type": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        },
+        "combined": {
+          "accepted": false,
+          "reason": "No sentence met the evidence rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "q90",
+      "query": "What covariance value was measured between the two example variables?",
+      "split": "held_out",
+      "category": "negative",
+      "difficulty": "hard",
+      "expected_answerable": false,
+      "relevant_doc_ids": [],
+      "retrieved_evidence": [
+        "Variance measures spread around a mean through squared deviations. Covariance measures how two variables vary together using products of their deviations.",
+        "A likelihood describes how probable observed data are under a parameter value. Bayesian inference combines likelihood with a prior to obtain a posterior distribution."
+      ],
+      "decisions": {
+        "baseline": {
+          "accepted": true,
+          "reason": "Existing retrieval returned evidence",
+          "evidence": []
+        },
+        "lexical": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Covariance measures how two variables vary together using products of their deviations.",
+              "matched": [
+                "covariance",
+                "two",
+                "variable"
+              ]
+            }
+          ]
+        },
+        "type": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Covariance measures how two variables vary together using products of their deviations.",
+              "matched": [
+                "covariance",
+                "two",
+                "variable"
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "accepted": true,
+          "reason": "Found a matching evidence sentence",
+          "evidence": [
+            {
+              "passage": 0,
+              "type": "number",
+              "sentence": "Covariance measures how two variables vary together using products of their deviations.",
+              "matched": [
+                "covariance",
+                "two",
+                "variable"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

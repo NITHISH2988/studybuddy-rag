@@ -116,41 +116,62 @@ Restart the API after changing settings. To use Ollama embeddings, set `STUDYBUD
 
 ## Evaluation
 
-The curated dataset contains 60 queries across 17 passages. It includes 20 direct factoids, 15 paraphrases, 15 cross-passage questions and 10 out-of-corpus negatives.
+The curated dataset contains 90 queries across 17 passages. It includes 20 direct factoids, 15 paraphrases, 15 cross-passage questions, 10 unrelated negatives and 30 hard in-domain negatives. Hard negatives use familiar terminology while asking for details absent from the notes, such as measured loss values or specific database settings.
 
-### Local Python MiniLM Benchmark (60 Queries)
+### Local Python MiniLM Benchmark (90 Queries)
 
 | Method | Query type | n | Recall@3 | MRR@3 | Abstention accuracy | Groundedness | Answer relevance | p95 ms |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Dense | Direct | 20 | 0.950 | 0.733 | — | 1.000 | 0.582 | 18.46 |
-| Dense | Paraphrase | 15 | 0.800 | 0.578 | — | 1.000 | 0.380 | 20.26 |
-| Dense | Multi-hop | 15 | 0.900 | 0.933 | — | 1.000 | 0.665 | 20.11 |
-| Dense | Negative | 10 | — | — | 0.900 | — | — | 18.43 |
-| Dense | Overall | 60 | 0.890 | 0.747 | 0.900 | 1.000 | 0.546 | 19.92 |
-| Hybrid | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 18.84 |
-| Hybrid | Paraphrase | 15 | 0.733 | 0.544 | — | 0.867 | 0.343 | 21.06 |
-| Hybrid | Multi-hop | 15 | 1.000 | 0.967 | — | 1.000 | 0.662 | 25.60 |
-| Hybrid | Negative | 10 | — | — | 1.000 | — | — | 21.50 |
-| Hybrid | Overall | 60 | 0.920 | 0.753 | 1.000 | 0.960 | 0.531 | 23.10 |
-| Hybrid + simulated feedback | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 23.02 |
-| Hybrid + simulated feedback | Paraphrase | 15 | 0.533 | 0.500 | — | 0.867 | 0.334 | 22.89 |
-| Hybrid + simulated feedback | Multi-hop | 15 | 0.933 | 0.967 | — | 1.000 | 0.662 | 21.78 |
-| Hybrid + simulated feedback | Negative | 10 | — | — | 0.900 | — | — | 20.12 |
-| Hybrid + simulated feedback | Overall | 60 | 0.840 | 0.740 | 0.900 | 0.960 | 0.528 | 22.39 |
+| Dense | Direct | 20 | 0.950 | 0.733 | — | 1.000 | 0.582 | 22.09 |
+| Dense | Paraphrase | 15 | 0.800 | 0.578 | — | 1.000 | 0.380 | 26.17 |
+| Dense | Multi-hop | 15 | 0.900 | 0.933 | — | 1.000 | 0.665 | 22.33 |
+| Dense | Negative | 40 | — | — | 0.275 | — | — | 23.03 |
+| Dense | Negative · easy | 10 | — | — | 0.900 | — | — | 21.92 |
+| Dense | Negative · hard | 30 | — | — | 0.067 | — | — | 23.05 |
+| Dense | Overall | 90 | 0.890 | 0.747 | 0.275 | 1.000 | 0.546 | 24.21 |
+| Hybrid | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 21.42 |
+| Hybrid | Paraphrase | 15 | 0.733 | 0.544 | — | 0.867 | 0.343 | 23.92 |
+| Hybrid | Multi-hop | 15 | 1.000 | 0.967 | — | 1.000 | 0.662 | 23.75 |
+| Hybrid | Negative | 40 | — | — | 0.250 | — | — | 23.39 |
+| Hybrid | Negative · easy | 10 | — | — | 1.000 | — | — | 21.66 |
+| Hybrid | Negative · hard | 30 | — | — | 0.000 | — | — | 23.59 |
+| Hybrid | Overall | 90 | 0.920 | 0.753 | 0.250 | 0.960 | 0.531 | 23.34 |
+| Hybrid + simulated feedback | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 26.18 |
+| Hybrid + simulated feedback | Paraphrase | 15 | 0.533 | 0.500 | — | 0.867 | 0.334 | 24.81 |
+| Hybrid + simulated feedback | Multi-hop | 15 | 0.933 | 0.967 | — | 1.000 | 0.662 | 23.06 |
+| Hybrid + simulated feedback | Negative | 40 | — | — | 0.225 | — | — | 25.15 |
+| Hybrid + simulated feedback | Negative · easy | 10 | — | — | 0.900 | — | — | 22.83 |
+| Hybrid + simulated feedback | Negative · hard | 30 | — | — | 0.000 | — | — | 25.84 |
+| Hybrid + simulated feedback | Overall | 90 | 0.840 | 0.740 | 0.225 | 0.960 | 0.528 | 25.72 |
 
 Run with `python -m studybuddy.benchmark`. The local run used cached MiniLM embeddings, one CPU thread per numerical runtime and a 0.2 score threshold. Hybrid scoring combines 0.7 dense similarity and 0.3 lexical overlap. Feedback priors are fixed and synthetic. Change the threshold with `--threshold`.
 
-Recall and MRR average over the 50 positive queries. Abstention accuracy is the fraction of the 10 negatives with no result above threshold. Groundedness and relevance average over positives using a deterministic extract from the top passage. Groundedness compares cited claims with evidence sentences using cosine similarity and lexical overlap, with a simple polarity check. Relevance uses question–answer cosine similarity. These are proxies and cannot establish logical entailment or factual correctness. Extractive answers can score highly on groundedness by construction. The p95 covers query encoding and ranking, excluding answer scoring and ingestion. Results vary by machine.
+Recall and MRR average over the 50 positive queries. Abstention accuracy is the fraction of the 40 negatives with no result at or above threshold. Hybrid rejected 10/10 easy negatives and 0/30 hard negatives. Similarity alone frequently retrieves related text that lacks the requested answer. The threshold has not been tuned on a held-out set.
+
+Groundedness and relevance average over positives using a deterministic extract from the top passage. Groundedness compares cited claims with evidence sentences using cosine similarity and lexical overlap, with a simple polarity check. Relevance uses question–answer cosine similarity. These are proxies and cannot establish logical entailment or factual correctness. Extractive answers can score highly on groundedness by construction. Python p95 covers query encoding and ranking, excluding answer scoring and ingestion. Results vary by machine.
 
 ### Browser Workspace Latency & Retrieval Benchmark
 
 | Queries | Index build ms | Local p50 / p95 ms | Mock web fan-out + ranking p50 / p95 ms | Recall@3 | MRR@3 | Abstention accuracy |
 |---:|---:|---:|---:|---:|---:|---:|
-| 60 | 7.96 | 0.17 / 0.67 | 0.38 / 0.81 | 0.880 | 0.760 | 0.800 |
+| 90 | 9.49 | 0.26 / 0.70 | 0.56 / 1.04 | 0.880 | 0.760 | 0.200 |
 
-Run with `npm run benchmark:browser`. The Node benchmark shares the workspace's chunking and ranking functions. Index build measures in-memory chunk materialization. Ranking currently builds term statistics per query. Web requests use deterministic fixtures through the actual provider adapters, so these timings exclude network latency, browser storage and file parsing. Browser retrieval metrics use local notes only.
+**In this recorded benchmark run, the browser local p95 was 0.70 ms for Node in-memory ranking only. This is not end-to-end response latency.** It excludes indexing, browser storage, file parsing, UI rendering, answer construction and network requests. The mock web measurement includes provider adapter fan-out and ranking with fixed responses, excluding live network and provider latency.
+
+Run with `npm run benchmark:browser`. The benchmark shares the workspace's chunking and ranking functions. Index build measures in-memory chunk materialization. Ranking builds term statistics per query. Browser retrieval metrics use local notes only. The browser rejected 8/10 easy negatives and 0/30 hard negatives.
 
 For API evaluation, submit `question`, `answer` and an ordered `sources` list to `/evaluate` for `answer_relevance` and `groundedness`. Optional labeled chunk queries also return Recall@k and MRR@k.
+
+### Hard-negative diagnostics
+
+The Python hybrid benchmark accepted 30/30 hard negatives despite rejecting 10/10 easy negatives. The browser's separate local ranker also accepted all 30 hard negatives. These are corpus-label judgments. Mock web results are unjudged.
+
+```powershell
+python -m studybuddy.diagnostics
+node scripts/browser-diagnostics.mjs
+```
+
+Inspect the separate reports in `reports/` for candidates, evidence, scores and false decisions. See [execution paths and measurement scope](docs/execution-paths.md) for the differences between the benchmarks and production routes. Browser p95 measures Node in-memory ranking only, excluding end-to-end response time.
 
 ## Roadmap / What I'd improve next
 

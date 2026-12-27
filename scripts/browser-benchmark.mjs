@@ -13,13 +13,13 @@ const fixtures = {
 };
 
 // Node has no DOMParser. This fixture parser handles only the fixed HTML above.
-class FixtureDOMParser {
+export class FixtureDOMParser {
   parseFromString(html) {
     return { body: { textContent: html.replace(/<[^>]*>/g, ' ') } };
   }
 }
 
-async function mockFetch(url) {
+export async function mockFetch(url) {
   const parsed = new URL(url);
   const data = parsed.hostname.includes('wikipedia') ? fixtures.wiki
     : parsed.hostname.includes('openalex') ? fixtures.alex
@@ -43,6 +43,7 @@ export async function runBrowserBenchmark(dataset) {
   const indexMs = performance.now() - start;
   const local = [], web = [], recalls = [], reciprocal = [];
   let negatives = 0, rejected = 0;
+  const negativeGroups = {};
   const previousParser = globalThis.DOMParser;
   if (!previousParser) globalThis.DOMParser = FixtureDOMParser;
   try {
@@ -60,6 +61,9 @@ export async function runBrowserBenchmark(dataset) {
       } else {
         negatives++;
         if (!results.length) rejected++;
+        const group = negativeGroups[query.difficulty || 'unspecified'] ||= { queries: 0, rejected: 0 };
+        group.queries++;
+        if (!results.length) group.rejected++;
       }
       before = performance.now();
       const remote = await searchWebSources(query.query, mockFetch);
@@ -76,6 +80,12 @@ export async function runBrowserBenchmark(dataset) {
     web_p50_ms: percentile(web, 0.5), web_p95_ms: percentile(web, 0.95),
     recall_at_3: mean(recalls), mrr_at_3: mean(reciprocal),
     abstention_accuracy: negatives ? rejected / negatives : null,
+    abstention_by_difficulty: Object.fromEntries(Object.entries(negativeGroups).map(([name, group]) =>
+      [name, { ...group, accuracy: group.rejected / group.queries }])),
+    measurement_scope: {
+      local: 'Node in-memory ranking only; excludes indexing, storage, UI and answer generation',
+      web: 'Node deterministic mock provider fan-out and ranking; excludes real network and end-to-end response time',
+    },
   };
 }
 

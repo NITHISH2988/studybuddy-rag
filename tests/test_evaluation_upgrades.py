@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import numpy as np
 
 from studybuddy.benchmark import run
@@ -56,3 +59,29 @@ def test_benchmark_separates_negatives_from_recall():
     overall = next(r for r in rows if r["category"] == "overall")
     assert overall["recall"] == 1
     assert overall["abstention"] == 1
+
+
+def test_dataset_labels_hard_negatives_and_reports_groups():
+    dataset = json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "examples/benchmark_dataset.json"
+        ).read_text(encoding="utf-8")
+    )
+    negatives = [q for q in dataset["queries"] if q["category"] == "negative"]
+    assert len(negatives) == 40
+    assert sum(q["difficulty"] == "hard" for q in negatives) == 30
+    assert all(not q["relevant_doc_ids"] for q in negatives)
+    subset = {
+        "documents": dataset["documents"][:1],
+        "queries": [
+            negatives[0],
+            next(q for q in negatives if q["difficulty"] == "hard"),
+        ],
+    }
+    rows = run(subset, SemanticFixture())
+    assert {r["category"] for r in rows} == {
+        "negative",
+        "negative_easy",
+        "negative_hard",
+        "overall",
+    }
