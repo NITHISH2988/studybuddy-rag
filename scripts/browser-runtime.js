@@ -1,3 +1,4 @@
+import { terms, id, makeDocument, rank } from './browser-retrieval.js';
 import * as pdfjs from 'pdfjs-dist/build/pdf.mjs';
 import mammoth from 'mammoth/mammoth.browser.js';
 import { searchWebSources } from '../src/studybuddy/static/web-retrieval.js';
@@ -9,20 +10,6 @@ const samples = [
   ['Demo · Neural networks', 'A neural network contains layers of connected units. During training, backpropagation computes gradients of the loss with respect to model parameters. An optimizer uses these gradients to update the weights. Validation data helps detect overfitting.'],
   ['Demo · Database basics', 'A relational database stores data in tables. A primary key uniquely identifies a row. A foreign key references a key in another table and helps maintain referential integrity. An index can speed up reads while adding storage and write overhead.'],
 ];
-
-const stop = new Set('the what how why are does and for with from this that into'.split(' '));
-const terms = text => (text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter(t => !stop.has(t));
-const id = () => crypto.randomUUID();
-
-function makeDocument(title, text) {
-  const words = text.trim().split(/\s+/);
-  const chunks = [];
-  for (let start = 0; start < words.length; start += 145) {
-    chunks.push(words.slice(start, start + 180).join(' '));
-    if (start + 180 >= words.length) break;
-  }
-  return { document_id: id(), title: title.trim(), passages: chunks };
-}
 
 const database = new Promise((resolve, reject) => {
   const open = indexedDB.open('studybuddy-workspace', 1);
@@ -74,33 +61,6 @@ async function extract(file) {
     }
   }
   throw new Error('Choose a TXT, MD, PDF, or DOCX file.');
-}
-
-function rank(question, candidates, feedback) {
-  const query = new Set(terms(question));
-  if (!query.size || !candidates.length) return [];
-  const counts = candidates.map(item => {
-    const map = new Map();
-    for (const term of terms(item.title + ' ' + item.excerpt)) map.set(term, (map.get(term) || 0) + 1);
-    return map;
-  });
-  const frequency = new Map();
-  for (const map of counts) for (const term of map.keys()) frequency.set(term, (frequency.get(term) || 0) + 1);
-  const weight = term => Math.log(1 + (candidates.length + 1) / (1 + (frequency.get(term) || 0)));
-  const queryNorm = Math.sqrt([...query].reduce((sum, term) => sum + weight(term) ** 2, 0));
-  return candidates.map((item, index) => {
-    const map = counts[index];
-    let dot = 0, norm = 0;
-    for (const [term, count] of map) {
-      const value = (1 + Math.log(count)) * weight(term);
-      norm += value * value;
-      if (query.has(term)) dot += value * weight(term);
-    }
-    const preference = feedback[item.key];
-    const adjustment = preference ? 0.08 * (preference.sum / preference.count - 3) / 2 : 0;
-    return { ...item, score: dot / (Math.sqrt(norm) * queryNorm || 1), adjustment };
-  }).filter(item => item.score > 0)
-    .sort((a, b) => (b.score + b.adjustment) - (a.score + a.adjustment));
 }
 
 window.StudyBuddyLocal = async (url, options = {}) => {

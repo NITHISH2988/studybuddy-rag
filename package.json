@@ -3,7 +3,8 @@
   "version": "0.2.0",
   "description": "StudyBuddy RAG browser workspace",
   "scripts": {
-    "build": "node scripts/build-vercel.mjs"
+    "build": "node scripts/build-vercel.mjs",
+    "benchmark:browser": "node scripts/browser-benchmark.mjs"
   },
   "repository": {
     "type": "git",

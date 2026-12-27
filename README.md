@@ -116,23 +116,47 @@ Restart the API after changing settings. To use Ollama embeddings, set `STUDYBUD
 
 ## Evaluation
 
-Run the curated benchmark with
+The curated dataset contains 60 queries across 17 passages. It includes 20 direct factoids, 15 paraphrases, 15 cross-passage questions and 10 out-of-corpus negatives.
 
-```powershell
-python -m studybuddy.benchmark
-```
+### Local Python MiniLM Benchmark (60 Queries)
 
-The following local MiniLM results cover five original notes, twelve distractor passages and 25 hand-written queries. Feedback priors are synthetic and fixed.
+| Method | Query type | n | Recall@3 | MRR@3 | Abstention accuracy | Groundedness | Answer relevance | p95 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | Direct | 20 | 0.950 | 0.733 | — | 1.000 | 0.582 | 18.46 |
+| Dense | Paraphrase | 15 | 0.800 | 0.578 | — | 1.000 | 0.380 | 20.26 |
+| Dense | Multi-hop | 15 | 0.900 | 0.933 | — | 1.000 | 0.665 | 20.11 |
+| Dense | Negative | 10 | — | — | 0.900 | — | — | 18.43 |
+| Dense | Overall | 60 | 0.890 | 0.747 | 0.900 | 1.000 | 0.546 | 19.92 |
+| Hybrid | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 18.84 |
+| Hybrid | Paraphrase | 15 | 0.733 | 0.544 | — | 0.867 | 0.343 | 21.06 |
+| Hybrid | Multi-hop | 15 | 1.000 | 0.967 | — | 1.000 | 0.662 | 25.60 |
+| Hybrid | Negative | 10 | — | — | 1.000 | — | — | 21.50 |
+| Hybrid | Overall | 60 | 0.920 | 0.753 | 1.000 | 0.960 | 0.531 | 23.10 |
+| Hybrid + simulated feedback | Direct | 20 | 1.000 | 0.750 | — | 1.000 | 0.574 | 23.02 |
+| Hybrid + simulated feedback | Paraphrase | 15 | 0.533 | 0.500 | — | 0.867 | 0.334 | 22.89 |
+| Hybrid + simulated feedback | Multi-hop | 15 | 0.933 | 0.967 | — | 1.000 | 0.662 | 21.78 |
+| Hybrid + simulated feedback | Negative | 10 | — | — | 0.900 | — | — | 20.12 |
+| Hybrid + simulated feedback | Overall | 60 | 0.840 | 0.740 | 0.900 | 0.960 | 0.528 | 22.39 |
 
-| Method | Recall@3 | MRR@3 | Avg faithfulness | p95 latency (ms) |
-|---|---:|---:|---:|---:|
-| Dense only | 0.960 | 0.727 | 1.000 | 18.87 |
-| Hybrid, 0.7 dense + 0.3 lexical | 1.000 | 0.800 | 1.000 | 17.45 |
-| Hybrid + simulated feedback | 1.000 | 0.773 | 1.000 | 19.10 |
+Run with `python -m studybuddy.benchmark`. The local run used cached MiniLM embeddings, one CPU thread per numerical runtime and a 0.2 score threshold. Hybrid scoring combines 0.7 dense similarity and 0.3 lexical overlap. Feedback priors are fixed and synthetic. Change the threshold with `--threshold`.
 
-Latency includes query encoding and ranking on the local machine and varies by hardware. Faithfulness here measures lexical overlap with cited passages and can miss contradictions or paraphrases. These results cover extractive output and do not measure cloud model quality or browser retrieval performance. Simulated feedback reduced MRR relative to hybrid retrieval in this run.
+Recall and MRR average over the 50 positive queries. Abstention accuracy is the fraction of the 10 negatives with no result above threshold. Groundedness and relevance average over positives using a deterministic extract from the top passage. Groundedness compares cited claims with evidence sentences using cosine similarity and lexical overlap, with a simple polarity check. Relevance uses question–answer cosine similarity. These are proxies and cannot establish logical entailment or factual correctness. Extractive answers can score highly on groundedness by construction. The p95 covers query encoding and ranking, excluding answer scoring and ingestion. Results vary by machine.
 
-For your own evaluation, submit labeled queries and chunk IDs to `/evaluate`. Recall@k measures the fraction of relevant chunks retrieved, while MRR@k measures the average reciprocal rank of the first relevant result.
+### Browser Workspace Latency & Retrieval Benchmark
+
+| Queries | Index build ms | Local p50 / p95 ms | Mock web fan-out + ranking p50 / p95 ms | Recall@3 | MRR@3 | Abstention accuracy |
+|---:|---:|---:|---:|---:|---:|---:|
+| 60 | 7.96 | 0.17 / 0.67 | 0.38 / 0.81 | 0.880 | 0.760 | 0.800 |
+
+Run with `npm run benchmark:browser`. The Node benchmark shares the workspace's chunking and ranking functions. Index build measures in-memory chunk materialization. Ranking currently builds term statistics per query. Web requests use deterministic fixtures through the actual provider adapters, so these timings exclude network latency, browser storage and file parsing. Browser retrieval metrics use local notes only.
+
+For API evaluation, submit `question`, `answer` and an ordered `sources` list to `/evaluate` for `answer_relevance` and `groundedness`. Optional labeled chunk queries also return Recall@k and MRR@k.
+
+## Roadmap / What I'd improve next
+
+- Evaluate claim support with a dedicated entailment model and human-reviewed contradictions.
+- Expand the corpus and tune abstention thresholds on held-out queries.
+- Measure real browser and live-provider latency, and evaluate a reusable browser index.
 
 ## Verification
 

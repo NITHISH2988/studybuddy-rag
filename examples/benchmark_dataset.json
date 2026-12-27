@@ -102,253 +102,478 @@
   "queries": [
     {
       "id": "q1",
+      "category": "direct",
       "query": "What does backpropagation compute?",
-      "relevant_ids": [
+      "relevant_doc_ids": [
         "d1"
-      ],
-      "expected_terms": [
-        "gradients"
       ]
     },
     {
       "id": "q2",
-      "query": "How does gradient descent update weights?",
-      "relevant_ids": [
-        "d1"
-      ],
-      "expected_terms": [
-        "gradient"
+      "category": "direct",
+      "query": "What does a primary key identify?",
+      "relevant_doc_ids": [
+        "d2"
       ]
     },
     {
       "id": "q3",
-      "query": "What can reveal overfitting?",
-      "relevant_ids": [
-        "d1"
-      ],
-      "expected_terms": [
-        "validation"
+      "category": "direct",
+      "query": "What does a foreign key reference?",
+      "relevant_doc_ids": [
+        "d2"
       ]
     },
     {
       "id": "q4",
-      "query": "What are neural networks made of?",
-      "relevant_ids": [
-        "d1"
-      ],
-      "expected_terms": [
-        "layers"
+      "category": "direct",
+      "query": "What is a dot product?",
+      "relevant_doc_ids": [
+        "d3"
       ]
     },
     {
       "id": "q5",
-      "query": "What quantity is differentiated during backpropagation?",
-      "relevant_ids": [
-        "d1"
-      ],
-      "expected_terms": [
-        "loss"
+      "category": "direct",
+      "query": "What does an identity matrix do?",
+      "relevant_doc_ids": [
+        "d3"
       ]
     },
     {
       "id": "q6",
-      "query": "What uniquely identifies a row?",
-      "relevant_ids": [
-        "d2"
-      ],
-      "expected_terms": [
-        "primary key"
+      "category": "direct",
+      "query": "What is conditional probability?",
+      "relevant_doc_ids": [
+        "d4"
       ]
     },
     {
       "id": "q7",
-      "query": "What does a foreign key reference?",
-      "relevant_ids": [
-        "d2"
-      ],
-      "expected_terms": [
-        "another table"
+      "category": "direct",
+      "query": "What does Bayes theorem update?",
+      "relevant_doc_ids": [
+        "d4"
       ]
     },
     {
       "id": "q8",
-      "query": "What is the cost of an index?",
-      "relevant_ids": [
-        "d2"
-      ],
-      "expected_terms": [
-        "write overhead"
+      "category": "direct",
+      "query": "How is variance defined?",
+      "relevant_doc_ids": [
+        "d4"
       ]
     },
     {
       "id": "q9",
-      "query": "What does a transaction group?",
-      "relevant_ids": [
-        "d2"
-      ],
-      "expected_terms": [
-        "operations"
+      "category": "direct",
+      "query": "What is a training split used for?",
+      "relevant_doc_ids": [
+        "d5"
       ]
     },
     {
       "id": "q10",
-      "query": "How can database reads be accelerated?",
-      "relevant_ids": [
-        "d2"
-      ],
-      "expected_terms": [
-        "index"
+      "category": "direct",
+      "query": "How is precision calculated?",
+      "relevant_doc_ids": [
+        "d5"
       ]
     },
     {
       "id": "q11",
-      "query": "What operations does a vector space support?",
-      "relevant_ids": [
-        "d3"
-      ],
-      "expected_terms": [
-        "scalar multiplication"
+      "category": "direct",
+      "query": "How is recall calculated?",
+      "relevant_doc_ids": [
+        "d5"
       ]
     },
     {
       "id": "q12",
-      "query": "How is a dot product computed?",
-      "relevant_ids": [
-        "d3"
-      ],
-      "expected_terms": [
-        "coordinates"
+      "category": "direct",
+      "query": "What can reveal overfitting?",
+      "relevant_doc_ids": [
+        "d1"
       ]
     },
     {
       "id": "q13",
-      "query": "What does the identity matrix do?",
-      "relevant_ids": [
-        "d3"
-      ],
-      "expected_terms": [
-        "unchanged"
+      "category": "direct",
+      "query": "What does gradient descent update?",
+      "relevant_doc_ids": [
+        "d1"
       ]
     },
     {
       "id": "q14",
-      "query": "What is an eigenvector?",
-      "relevant_ids": [
-        "d3"
-      ],
-      "expected_terms": [
-        "scalar"
+      "category": "direct",
+      "query": "What overhead does an index add?",
+      "relevant_doc_ids": [
+        "d2"
       ]
     },
     {
       "id": "q15",
-      "query": "What remains unchanged under identity multiplication?",
-      "relevant_ids": [
-        "d3"
-      ],
-      "expected_terms": [
-        "vector"
+      "category": "direct",
+      "query": "What is a transaction?",
+      "relevant_doc_ids": [
+        "d2"
       ]
     },
     {
       "id": "q16",
-      "query": "What is conditional probability?",
-      "relevant_ids": [
-        "d4"
-      ],
-      "expected_terms": [
-        "given"
+      "category": "direct",
+      "query": "What is a vector space?",
+      "relevant_doc_ids": [
+        "d3"
       ]
     },
     {
       "id": "q17",
-      "query": "What does Bayes theorem update?",
-      "relevant_ids": [
-        "d4"
-      ],
-      "expected_terms": [
-        "prior"
+      "category": "direct",
+      "query": "What happens to eigenvectors under a linear transformation?",
+      "relevant_doc_ids": [
+        "d3"
       ]
     },
     {
       "id": "q18",
-      "query": "How is joint probability computed for independent events?",
-      "relevant_ids": [
+      "category": "direct",
+      "query": "What is the joint probability of independent events?",
+      "relevant_doc_ids": [
         "d4"
-      ],
-      "expected_terms": [
-        "product"
       ]
     },
     {
       "id": "q19",
-      "query": "What does variance measure?",
-      "relevant_ids": [
-        "d4"
-      ],
-      "expected_terms": [
-        "squared deviation"
+      "category": "direct",
+      "query": "What is the validation split used for?",
+      "relevant_doc_ids": [
+        "d5"
       ]
     },
     {
       "id": "q20",
-      "query": "Which theorem uses likelihood and evidence?",
-      "relevant_ids": [
-        "d4"
-      ],
-      "expected_terms": [
-        "Bayes"
+      "category": "direct",
+      "query": "What is the test split used for?",
+      "relevant_doc_ids": [
+        "d5"
       ]
     },
     {
       "id": "q21",
-      "query": "What does the training split fit?",
-      "relevant_ids": [
-        "d5"
-      ],
-      "expected_terms": [
-        "parameters"
+      "category": "paraphrase",
+      "query": "How are parameter sensitivities of the error obtained in a layered model?",
+      "relevant_doc_ids": [
+        "d1"
       ]
     },
     {
       "id": "q22",
-      "query": "Which split supports model selection?",
-      "relevant_ids": [
-        "d5"
-      ],
-      "expected_terms": [
-        "validation"
+      "category": "paraphrase",
+      "query": "Which direction does a learning step take relative to the slope?",
+      "relevant_doc_ids": [
+        "d1"
       ]
     },
     {
       "id": "q23",
-      "query": "When is the test split used?",
-      "relevant_ids": [
-        "d5"
-      ],
-      "expected_terms": [
-        "after selection"
+      "category": "paraphrase",
+      "query": "Which held-back signal suggests a model is memorizing?",
+      "relevant_doc_ids": [
+        "d1"
       ]
     },
     {
       "id": "q24",
-      "query": "How is precision calculated?",
-      "relevant_ids": [
-        "d5"
-      ],
-      "expected_terms": [
-        "predicted positives"
+      "category": "paraphrase",
+      "query": "How can a record be uniquely named in a table?",
+      "relevant_doc_ids": [
+        "d2"
       ]
     },
     {
       "id": "q25",
-      "query": "How is recall calculated?",
-      "relevant_ids": [
-        "d5"
-      ],
-      "expected_terms": [
-        "actual positives"
+      "category": "paraphrase",
+      "query": "How do rows point to records in another relation?",
+      "relevant_doc_ids": [
+        "d2"
       ]
+    },
+    {
+      "id": "q26",
+      "category": "paraphrase",
+      "query": "Why might faster lookups make modifications more expensive?",
+      "relevant_doc_ids": [
+        "d2"
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "paraphrase",
+      "query": "What combines several database operations as one unit?",
+      "relevant_doc_ids": [
+        "d2"
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "paraphrase",
+      "query": "How do you combine matching coordinates into one scalar?",
+      "relevant_doc_ids": [
+        "d3"
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "paraphrase",
+      "query": "Which transformation matrix is neutral for vectors?",
+      "relevant_doc_ids": [
+        "d3"
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "paraphrase",
+      "query": "Which vectors stay on the same line after a linear mapping?",
+      "relevant_doc_ids": [
+        "d3"
+      ]
+    },
+    {
+      "id": "q31",
+      "category": "paraphrase",
+      "query": "How does new evidence revise an initial belief?",
+      "relevant_doc_ids": [
+        "d4"
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "paraphrase",
+      "query": "What measures average squared distance from the center?",
+      "relevant_doc_ids": [
+        "d4"
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "paraphrase",
+      "query": "When does the probability of one event depend on knowing another?",
+      "relevant_doc_ids": [
+        "d4"
+      ]
+    },
+    {
+      "id": "q34",
+      "category": "paraphrase",
+      "query": "Which fraction of positive predictions is correct?",
+      "relevant_doc_ids": [
+        "d5"
+      ]
+    },
+    {
+      "id": "q35",
+      "category": "paraphrase",
+      "query": "Which fraction of all true positives did the classifier find?",
+      "relevant_doc_ids": [
+        "d5"
+      ]
+    },
+    {
+      "id": "q36",
+      "category": "multi",
+      "query": "How do backpropagation and gradient descent work together?",
+      "relevant_doc_ids": [
+        "d1",
+        "d7"
+      ]
+    },
+    {
+      "id": "q37",
+      "category": "multi",
+      "query": "How do validation loss and a test split serve different purposes?",
+      "relevant_doc_ids": [
+        "d1",
+        "d5"
+      ]
+    },
+    {
+      "id": "q38",
+      "category": "multi",
+      "query": "How do primary and foreign keys differ?",
+      "relevant_doc_ids": [
+        "d2",
+        "d17"
+      ]
+    },
+    {
+      "id": "q39",
+      "category": "multi",
+      "query": "How do indexes trade read speed against write cost?",
+      "relevant_doc_ids": [
+        "d2",
+        "d8"
+      ]
+    },
+    {
+      "id": "q40",
+      "category": "multi",
+      "query": "How do transactions and isolation relate?",
+      "relevant_doc_ids": [
+        "d2",
+        "d9"
+      ]
+    },
+    {
+      "id": "q41",
+      "category": "multi",
+      "query": "How does a dot product help define a Euclidean norm?",
+      "relevant_doc_ids": [
+        "d3",
+        "d11"
+      ]
+    },
+    {
+      "id": "q42",
+      "category": "multi",
+      "query": "How does identity matrix multiplication affect a vector?",
+      "relevant_doc_ids": [
+        "d3",
+        "d10"
+      ]
+    },
+    {
+      "id": "q43",
+      "category": "multi",
+      "query": "How do likelihood and prior combine in Bayesian inference?",
+      "relevant_doc_ids": [
+        "d4",
+        "d12"
+      ]
+    },
+    {
+      "id": "q44",
+      "category": "multi",
+      "query": "How are variance and covariance different?",
+      "relevant_doc_ids": [
+        "d4",
+        "d13"
+      ]
+    },
+    {
+      "id": "q45",
+      "category": "multi",
+      "query": "How do precision and recall use different denominators?",
+      "relevant_doc_ids": [
+        "d5",
+        "d15"
+      ]
+    },
+    {
+      "id": "q46",
+      "category": "multi",
+      "query": "How does validation data help choose a model before testing?",
+      "relevant_doc_ids": [
+        "d5",
+        "d14"
+      ]
+    },
+    {
+      "id": "q47",
+      "category": "multi",
+      "query": "How do computation graphs and backpropagation relate?",
+      "relevant_doc_ids": [
+        "d1",
+        "d16"
+      ]
+    },
+    {
+      "id": "q48",
+      "category": "multi",
+      "query": "How do batch statistics and validation loss differ during training?",
+      "relevant_doc_ids": [
+        "d6",
+        "d1"
+      ]
+    },
+    {
+      "id": "q49",
+      "category": "multi",
+      "query": "How does momentum change the gradient descent update?",
+      "relevant_doc_ids": [
+        "d7",
+        "d1"
+      ]
+    },
+    {
+      "id": "q50",
+      "category": "multi",
+      "query": "How do unique constraints and primary keys compare?",
+      "relevant_doc_ids": [
+        "d17",
+        "d2"
+      ]
+    },
+    {
+      "id": "q51",
+      "category": "negative",
+      "query": "What is the capital of Peru?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q52",
+      "category": "negative",
+      "query": "How do coral reefs reproduce?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q53",
+      "category": "negative",
+      "query": "Who composed the Brandenburg concertos?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q54",
+      "category": "negative",
+      "query": "What temperature does water freeze at Celsius?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q55",
+      "category": "negative",
+      "query": "How do sourdough starters ferment?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q56",
+      "category": "negative",
+      "query": "What are the moons of Jupiter called?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q57",
+      "category": "negative",
+      "query": "When was the first Olympic marathon held?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q58",
+      "category": "negative",
+      "query": "How do migratory birds navigate using stars?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q59",
+      "category": "negative",
+      "query": "What ingredients are in a traditional miso soup?",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "q60",
+      "category": "negative",
+      "query": "How does a barometer measure atmospheric pressure?",
+      "relevant_doc_ids": []
     }
   ]
 }

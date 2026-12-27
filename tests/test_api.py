@@ -56,6 +56,22 @@ def test_document_question_and_retrieval_evaluation(client):
     assert evaluation.json()["mrr@2"] == 1.0
 
 
+def test_evaluation_returns_semantic_answer_metrics(client):
+    response = client.post(
+        "/evaluate",
+        json={
+            "question": "How do solar panels work?",
+            "answer": "Solar panels use sunlight [S1].",
+            "sources": ["Solar panels use sunlight to generate electricity."],
+        },
+    )
+    assert response.status_code == 200
+    metrics = response.json()
+    assert metrics["groundedness"] == metrics["citation_faithfulness"]
+    assert 0 <= metrics["groundedness"] <= 1
+    assert metrics["answer_relevance"] == 1
+
+
 def test_upload_accepts_text_file_and_rejects_unknown_extension(client):
     good = client.post(
         "/upload",

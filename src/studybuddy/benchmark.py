@@ -1,4 +1,4 @@
-"""Run a reproducible retrieval comparison on original study notes."""
+"""Evaluate retrieval, abstention and extractive answer quality on curated notes."""
 
 import argparse
 import json
@@ -8,30 +8,29 @@ from pathlib import Path
 import numpy as np
 
 from .embeddings import SentenceTransformerEmbedder, normalize
-from .evaluation import citation_faithfulness, content_words
+from .evaluation import answer_relevance, content_words, groundedness
+
+CATEGORIES = ("direct", "paraphrase", "multi", "negative")
+METHODS = ("Dense", "Hybrid", "Hybrid + simulated feedback")
 
 
-def run(dataset, embedder=None):
+def run(dataset, embedder=None, threshold=0.2):
     embedder = embedder or SentenceTransformerEmbedder()
     docs = dataset["documents"]
     queries = dataset["queries"]
+    if not docs or not queries:
+        raise ValueError("documents and queries cannot be empty")
     vectors = normalize(embedder.embed([d["title"] + ". " + d["text"] for d in docs]))
-    methods = [
-        "Dense-Only Retrieval (MiniLM-L6-v2)",
-        "Hybrid Retrieval (0.7 Dense + 0.3 Lexical Overlap)",
-        "Hybrid + Simulated Feedback Re-ranking",
-    ]
-    # Fixed, synthetic prior from a separate illustrative feedback history.
-    prior = {d["id"]: (i % 3 - 1) / 4 for i, d in enumerate(docs)}
+    prior = np.asarray([(i % 3 - 1) / 4 for i in range(len(docs))])
     results = []
-    for method_index, method in enumerate(methods):
-        recalls, reciprocal, faithful, latency = [], [], [], []
-        for q in queries:
+    for method_index, method in enumerate(METHODS):
+        rows = []
+        for query in queries:
             start = time.perf_counter()
-            query_vector = normalize(embedder.embed([q["query"]]))[0]
-            scores = vectors @ query_vector
+            vector = normalize(embedder.embed([query["query"]]))[0]
+            scores = vectors @ vector
             if method_index:
-                words = content_words(q["query"])
+                words = content_words(query["query"])
                 overlap = np.asarray(
                     [
                         len(words & content_words(d["title"] + " " + d["text"]))
@@ -41,44 +40,76 @@ def run(dataset, embedder=None):
                 )
                 scores = 0.7 * scores + 0.3 * overlap
             if method_index == 2:
-                scores = scores + np.asarray([0.2 * prior[d["id"]] for d in docs])
-            order = np.argsort(-scores, kind="stable")[:3]
-            sources = [{"excerpt": docs[i]["text"]} for i in order]
-            # Extractive answer is deterministic and intentionally easy for a lexical proxy.
-            answer = " ".join(
-                f"{s['excerpt']} [S{i}]" for i, s in enumerate(sources, 1)
-            )
-            relevant = set(q["relevant_ids"])
+                scores = scores + 0.2 * prior
+            order = [
+                int(i)
+                for i in np.argsort(-scores, kind="stable")
+                if scores[i] >= threshold
+            ][:3]
+            elapsed = (time.perf_counter() - start) * 1000
+            relevant = set(query["relevant_doc_ids"])
             found = [docs[i]["id"] for i in order]
-            recalls.append(len(relevant.intersection(found)) / len(relevant))
-            reciprocal.append(
-                next(
-                    (1 / rank for rank, key in enumerate(found, 1) if key in relevant),
-                    0,
+            row = {"category": query["category"], "latency": elapsed}
+            if relevant:
+                row["recall"] = len(relevant.intersection(found)) / len(relevant)
+                row["mrr"] = next(
+                    (1 / n for n, key in enumerate(found, 1) if key in relevant), 0
                 )
+                # A deterministic extractive answer from the highest-ranked passage.
+                sources = [{"excerpt": docs[order[0]]["text"]}] if order else []
+                answer = sources[0]["excerpt"] + " [S1]" if sources else ""
+                row["groundedness"] = groundedness(answer, sources, embedder)
+                row["relevance"] = answer_relevance(query["query"], answer, embedder)
+            else:
+                row["abstained"] = float(not order)
+            rows.append(row)
+        for category in (*CATEGORIES, "overall"):
+            subset = (
+                rows
+                if category == "overall"
+                else [r for r in rows if r["category"] == category]
             )
-            faithful.append(citation_faithfulness(answer, sources))
-            latency.append((time.perf_counter() - start) * 1000)
-        results.append(
-            {
-                "method": method,
-                "recall": float(np.mean(recalls)),
-                "mrr": float(np.mean(reciprocal)),
-                "faithfulness": float(np.mean(faithful)),
-                "p95_ms": float(np.percentile(latency, 95)),
-            }
-        )
+            if not subset:
+                continue
+
+            def mean(key, subset=subset):
+                values = [r[key] for r in subset if key in r]
+                return float(np.mean(values)) if values else None
+
+            results.append(
+                {
+                    "method": method,
+                    "category": category,
+                    "queries": len(subset),
+                    "recall": mean("recall"),
+                    "mrr": mean("mrr"),
+                    "abstention": mean("abstained"),
+                    "groundedness": mean("groundedness"),
+                    "relevance": mean("relevance"),
+                    "p95_ms": float(np.percentile([r["latency"] for r in subset], 95)),
+                }
+            )
     return results
 
 
 def markdown(results):
     lines = [
-        "| Method | Recall@3 | MRR@3 | Avg Faithfulness | p95 Latency (ms) |",
-        "|---|---:|---:|---:|---:|",
+        "| Method | Category | n | Recall@3 | MRR@3 | Abstention | Groundedness | Relevance | p95 ms |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for r in results:
+
+    def fmt(value):
+        return "—" if value is None else f"{value:.3f}"
+
+    for row in results:
+        values = [
+            fmt(row[key])
+            for key in ("recall", "mrr", "abstention", "groundedness", "relevance")
+        ]
         lines.append(
-            f"| {r['method']} | {r['recall']:.3f} | {r['mrr']:.3f} | {r['faithfulness']:.3f} | {r['p95_ms']:.2f} |"
+            f"| {row['method']} | {row['category']} | {row['queries']} | "
+            + " | ".join(values)
+            + f" | {row['p95_ms']:.2f} |"
         )
     return "\n".join(lines)
 
@@ -88,8 +119,16 @@ def main():
     parser.add_argument(
         "--dataset", type=Path, default=Path("examples/benchmark_dataset.json")
     )
+    parser.add_argument("--threshold", type=float, default=0.2)
     args = parser.parse_args()
-    print(markdown(run(json.loads(args.dataset.read_text(encoding="utf-8")))))
+    print(
+        markdown(
+            run(
+                json.loads(args.dataset.read_text(encoding="utf-8")),
+                threshold=args.threshold,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -3,6 +3,8 @@
 import re
 from collections.abc import Callable
 
+import httpx
+
 STOP_WORDS = frozenset(
     [
         "a",
@@ -51,20 +53,41 @@ def content_words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text.casefold())) - STOP_WORDS
 
 
-def citation_faithfulness(answer: str, sources: list[dict]) -> float:
-    """Estimate lexical support per cited sentence, including prefix citations.
+def _cosine_pairs(pairs: list[tuple[str, str]], embedder) -> list[float]:
+    """Embed in one batch. A failed optional semantic check falls back to lexical scoring."""
+    if not pairs:
+        return []
+    import numpy as np
 
-    This measures word overlap, not logical entailment or factual correctness.
-    """
+    from .embeddings import normalize
+
+    vectors = normalize(embedder.embed([text for pair in pairs for text in pair]))
+    return [
+        float(np.clip(vectors[i] @ vectors[i + 1], 0, 1))
+        for i in range(0, len(vectors), 2)
+    ]
+
+
+def answer_relevance(question: str, answer: str, embedder=None) -> float:
+    """Semantic similarity proxy for relevance, with a lexical fallback."""
+    if not question.strip() or not answer.strip():
+        return 0.0
+    if embedder is not None:
+        try:
+            return _cosine_pairs([(question, answer)], embedder)[0]
+        except (ValueError, RuntimeError, OSError, httpx.HTTPError):
+            pass
+    q, a = content_words(question), content_words(answer)
+    return len(q & a) / max(1, len(q | a))
+
+
+def _claims(answer: str) -> list[tuple[int, str]]:
     marker = re.compile(r"\[S(\d+)\]")
     matches = list(marker.finditer(answer))
     if not matches:
-        return 0.0
-    # Prefix citations label a passage until the next marker. Suffix citations
-    # label the text since the previous marker.
-    prefix = not answer[: matches[0].start()].strip()
+        return [(0, answer)]
     segments = []
-    if prefix:
+    if not answer[: matches[0].start()].strip():
         for i, match in enumerate(matches):
             end = matches[i + 1].start() if i + 1 < len(matches) else len(answer)
             segments.append((int(match.group(1)), answer[match.end() : end]))
@@ -75,21 +98,65 @@ def citation_faithfulness(answer: str, sources: list[dict]) -> float:
             start = match.end()
         if answer[start:].strip(" .\n"):
             segments.append((0, answer[start:]))
-    scores = []
-    for ref, segment in segments:
-        evidence = (
-            content_words(sources[ref - 1]["excerpt"])
-            if 1 <= ref <= len(sources)
-            else set()
-        )
-        for sentence in re.split(r"(?<=[.!?])\s+|\n+", segment):
-            claim = content_words(sentence)
-            if claim:
-                scores.append(len(claim & evidence) / len(claim))
-    return sum(scores) / len(scores) if scores else 0.0
+    return [
+        (ref, sentence.strip(" .\n"))
+        for ref, segment in segments
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", segment)
+        if content_words(sentence)
+    ]
+
+
+def groundedness(answer: str, sources: list[dict], embedder=None) -> float:
+    """Mean cited-claim support proxy. Cosine similarity is not an NLI entailment model."""
+    claims = _claims(answer)
+    if not claims:
+        return 0.0
+    valid = [
+        (i, claim, sentence)
+        for i, (ref, claim) in enumerate(claims)
+        if 1 <= ref <= len(sources)
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", sources[ref - 1]["excerpt"])
+        if content_words(sentence)
+    ]
+    dense = []
+    if embedder is not None and valid:
+        try:
+            dense = _cosine_pairs(
+                [(claim, evidence) for _, claim, evidence in valid], embedder
+            )
+        except (ValueError, RuntimeError, OSError, httpx.HTTPError):
+            pass
+    scores = [0.0] * len(claims)
+    for j, (i, claim, evidence) in enumerate(valid):
+        words = content_words(claim)
+        lexical = len(words & content_words(evidence)) / max(1, len(words))
+        # Flag simple polarity mismatches; this cannot detect all contradictions.
+        negation = r"\b(?:not|never|no|cannot|without)\b"
+        if bool(re.search(negation, claim, re.IGNORECASE)) != bool(
+            re.search(negation, evidence, re.IGNORECASE)
+        ):
+            continue
+        else:
+            scores[i] = max(scores[i], lexical, dense[j] if dense else 0.0)
+    return sum(scores) / len(scores)
+
+
+def citation_faithfulness(answer: str, sources: list[dict], embedder=None) -> float:
+    """Backward-compatible name for citation groundedness."""
+    return groundedness(answer, sources, embedder)
 
 
 score_faithfulness = citation_faithfulness
+
+
+def abstention_accuracy(
+    examples: list[dict], search: Callable[[str, int], list[dict]], k: int = 3
+) -> float | None:
+    """Fraction of labeled negatives for which the thresholded search returns no results."""
+    negatives = [e for e in examples if not e["relevant_doc_ids"]]
+    if not negatives:
+        return None
+    return sum(not search(e["query"], k) for e in negatives) / len(negatives)
 
 
 def evaluate_retrieval(

@@ -83,6 +83,7 @@ class EvaluationRequest(BaseModel):
     queries: list[EvaluationQuery] = Field(default_factory=list, max_length=500)
     k: int = Field(default=5, ge=1, le=20)
     answer: str | None = Field(default=None, max_length=20000)
+    question: str | None = Field(default=None, max_length=2000)
     sources: list[str] = Field(default_factory=list, max_length=20)
 
 
@@ -235,15 +236,23 @@ def feedback(request: FeedbackRequest) -> dict:
 
 @app.post("/evaluate")
 def evaluate(request: EvaluationRequest) -> dict:
-    from .evaluation import citation_faithfulness
+    from .evaluation import answer_relevance, groundedness
 
     examples = [query.model_dump() for query in request.queries]
     try:
         result = get_service().evaluate(examples, request.k) if examples else {}
         if request.answer is not None:
-            result["citation_faithfulness"] = citation_faithfulness(
-                request.answer, [{"excerpt": source} for source in request.sources]
+            embedder = get_service().embedder
+            result["groundedness"] = groundedness(
+                request.answer,
+                [{"excerpt": source} for source in request.sources],
+                embedder,
             )
+            result["citation_faithfulness"] = result["groundedness"]
+            if request.question is not None:
+                result["answer_relevance"] = answer_relevance(
+                    request.question, request.answer, embedder
+                )
         return result
     except Exception as error:
         logger.exception("Retrieval evaluation failed")
