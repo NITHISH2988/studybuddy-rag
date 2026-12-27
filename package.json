@@ -10,7 +10,7 @@
     "url": "git+https://github.com/NITHISH2988/studybuddy-rag.git"
   },
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "esbuild": "^0.28.2",
     "mammoth": "^1.9.0",

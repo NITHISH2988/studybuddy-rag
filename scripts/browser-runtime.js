@@ -1,5 +1,6 @@
 import * as pdfjs from 'pdfjs-dist/build/pdf.mjs';
 import mammoth from 'mammoth/mammoth.browser.js';
+import { searchWebSources } from '../src/studybuddy/static/web-retrieval.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';
 
@@ -75,24 +76,6 @@ async function extract(file) {
   throw new Error('Choose a TXT, MD, PDF, or DOCX file.');
 }
 
-async function wikipedia(question) {
-  const params = new URLSearchParams({
-    action: 'query', format: 'json', formatversion: '2', origin: '*',
-    generator: 'search', gsrsearch: question, gsrnamespace: '0', gsrlimit: '5',
-    prop: 'extracts', exintro: '1', explaintext: '1', exchars: '1200',
-  });
-  const response = await fetch('https://en.wikipedia.org/w/api.php?' + params, {
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!response.ok) throw new Error('Wikipedia is unavailable.');
-  const data = await response.json();
-  return (data.query?.pages || []).filter(page => page.extract).map(page => ({
-    title: page.title, excerpt: page.extract.slice(0, 1200), kind: 'web',
-    key: 'wiki:' + page.pageid,
-    url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title.replaceAll(' ', '_')),
-  }));
-}
-
 function rank(question, candidates, feedback) {
   const query = new Set(terms(question));
   if (!query.size || !candidates.length) return [];
@@ -162,12 +145,14 @@ window.StudyBuddyLocal = async (url, options = {}) => {
   }
   if (url === '/research' && method === 'POST') {
     const candidates = state.documents.flatMap(doc => doc.passages.map((excerpt, index) => ({
-      title: doc.title, excerpt, kind: 'notes', key: 'note:' + doc.document_id + ':' + index,
+      title: doc.title, excerpt, kind: 'notes', source: 'NOTES', document_id: doc.document_id,
+      key: 'note:' + doc.document_id + ':' + index,
     })));
     let warning;
     if (body.include_web) {
-      try { candidates.push(...await wikipedia(body.question)); }
-      catch { warning = 'Wikipedia search is unavailable. Showing local results.'; }
+      const web = await searchWebSources(body.question);
+      candidates.push(...web.candidates);
+      warning = web.warning;
     }
     const ranked = rank(body.question, candidates, state.feedback);
     const seen = new Set();
@@ -184,6 +169,7 @@ window.StudyBuddyLocal = async (url, options = {}) => {
       })).sort((a, b) => b.score - a.score).slice(0, 3).sort((a, b) => a.index - b.index);
       results.push({
         answer_id: answerId, title: item.title, kind: item.kind, url: item.url,
+        source: item.source, document_id: item.document_id,
         excerpt: item.excerpt, answer: best.map(s => s.sentence).join(' '),
       });
       if (results.length === 2) break;

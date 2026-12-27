@@ -17,9 +17,11 @@ into Vercel with the Other framework preset and the included configuration.
 
 The hosted workspace stores documents and ratings in the browser's IndexedDB.
 It ranks passages using text similarity and returns excerpts with source labels.
-TXT, Markdown, PDF and DOCX files are processed in the browser. Wikipedia search
-is optional and sends the question to Wikipedia when enabled. Clearing browser
-storage removes the hosted workspace's saved library.
+TXT, Markdown, PDF and DOCX files are processed in the browser. Optional web
+search sends the question to Wikipedia, OpenAlex and Stack Overflow in parallel.
+The workspace ranks their excerpts alongside local notes and links each result
+to its source. A failed provider does not discard the other results. Clearing
+browser storage removes the hosted workspace's saved library.
 
 The Python API remains available for local deployments with dense embeddings,
 SQLite and optional model generation. The Vercel workspace uses text similarity
