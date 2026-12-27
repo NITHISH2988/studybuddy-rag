@@ -14,7 +14,9 @@ export function reconstructAbstract(index) {
 }
 
 export function htmlToText(html) {
-  const doc = new DOMParser().parseFromString(html || '', 'text/html');
+  // Separate block elements before extracting text, including code blocks.
+  const separated = (html || '').replace(/<\/(?:p|div|pre|li|blockquote|h[1-6])\s*>|<br\s*\/?\s*>/gi, '$& ');
+  const doc = new DOMParser().parseFromString(separated, 'text/html');
   return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
@@ -67,45 +69,53 @@ function checkStackBackoff(data) {
   }
 }
 
-async function stackOverflow(question, fetchImpl) {
+export async function searchStackOverflow(question, fetchImpl, toText = htmlToText) {
   if (Date.now() < stackBackoffUntil) throw new Error('Stack Overflow requested a pause');
   const params = new URLSearchParams({
-    site: 'stackoverflow', q: question, sort: 'relevance', pagesize: '3', filter: 'withbody',
+    site: 'stackoverflow', q: question, sort: 'relevance', pagesize: '3', accepted: 'true',
   });
-  const data = await getJson('https://api.stackexchange.com/2.3/search/advanced?' + params, fetchImpl);
+  let data = await getJson('https://api.stackexchange.com/2.3/search/advanced?' + params, fetchImpl);
   checkStackBackoff(data);
   if (data.error_id) throw new Error('Stack Overflow search failed');
-  const questions = data.items || [];
-  const answerIds = questions.map(item => item.accepted_answer_id).filter(Boolean);
-  let answers = new Map();
-  if (answerIds.length && !data.backoff) {
-    try {
-      const answerParams = new URLSearchParams({ site: 'stackoverflow', filter: 'withbody' });
-      const result = await getJson(
-        'https://api.stackexchange.com/2.3/answers/' + answerIds.join(';') + '?' + answerParams,
-        fetchImpl,
-      );
-      checkStackBackoff(result);
-      answers = new Map((result.items || []).map(answer => [answer.answer_id, answer]));
-    } catch {
-      // Keep the question excerpt when its accepted answer is unavailable.
-    }
+  let questions = data.items || [];
+  if (!questions.length && !data.backoff) {
+    params.delete('accepted');
+    params.set('answers', '1');
+    data = await getJson('https://api.stackexchange.com/2.3/search/advanced?' + params, fetchImpl);
+    checkStackBackoff(data);
+    if (data.error_id) throw new Error('Stack Overflow search failed');
+    questions = data.items || [];
   }
+  const ids = questions.map(item => item.question_id).filter(Boolean);
+  if (!ids.length) return [];
+  const answerParams = new URLSearchParams({
+    order: 'desc', sort: 'votes', site: 'stackoverflow', filter: 'withbody', pagesize: '100',
+  });
+  const result = await getJson(
+    'https://api.stackexchange.com/2.3/questions/' + ids.join(';') + '/answers?' + answerParams,
+    fetchImpl,
+  );
+  checkStackBackoff(result);
+  if (result.error_id) throw new Error('Stack Overflow answer lookup failed');
+  const answers = result.items || [];
   return questions.flatMap(item => {
-    const answer = answers.get(item.accepted_answer_id);
-    const excerpt = htmlToText(answer?.body || item.body).slice(0, 1800);
-    if (!item.question_id || !excerpt) return [];
+    const matches = answers.filter(answer => answer.question_id === item.question_id && answer.body);
+    const accepted = matches.find(answer => answer.answer_id === item.accepted_answer_id);
+    const answer = accepted || matches.reduce((best, current) =>
+      !best || current.score > best.score ? current : best, null);
+    const excerpt = toText(answer?.body).slice(0, 1200);
+    if (!item.question_id || !item.title || !excerpt) return [];
     return [{
-      title: htmlToText(item.title), excerpt, kind: 'web', source: 'STACKOVERFLOW',
+      title: toText(item.title), excerpt, kind: 'web', source: 'STACKOVERFLOW',
       key: 'stackoverflow:' + item.question_id,
-      url: answer ? 'https://stackoverflow.com/a/' + answer.answer_id : 'https://stackoverflow.com/questions/' + item.question_id,
+      url: item.link || 'https://stackoverflow.com/questions/' + item.question_id,
     }];
   });
 }
 
 export async function searchWebSources(question, fetchImpl = fetch) {
   const providers = [
-    ['Wikipedia', wikipedia], ['OpenAlex', openAlex], ['Stack Overflow', stackOverflow],
+    ['Wikipedia', wikipedia], ['OpenAlex', openAlex], ['Stack Overflow', searchStackOverflow],
   ];
   const settled = await Promise.allSettled(
     providers.map(([, search]) => search(question, fetchImpl)),
